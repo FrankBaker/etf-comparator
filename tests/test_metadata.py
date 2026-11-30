@@ -110,3 +110,9 @@ def test_top10(tmp_path):
     snap = latest_holdings("A", hdir)
     assert snap.top10_weight_pct == sum(range(3, 13))
     assert snap.top10[0]["holding_name"] == "H12"
+
+
+def test_excel_sa_dates_accepted():
+    etf = ETF(**BASE, factsheet_date="27/11/2026", inception_date="03/10/2014")
+    assert etf.factsheet_date == date(2026, 11, 27)
+    assert etf.inception_date == date(2014, 10, 3)

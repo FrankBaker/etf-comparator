@@ -128,6 +128,17 @@ class ETF(BaseModel):
     factsheet_date: Optional[date] = None
     notes: Optional[str] = None
 
+    @field_validator("inception_date", "factsheet_date", mode="before")
+    @classmethod
+    def _dates(cls, v):
+        """Accept YYYY-MM-DD, and DD/MM/YYYY as written by Excel with South African settings."""
+        if isinstance(v, str):
+            m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", v.strip())
+            if m:
+                d, mth, y = map(int, m.groups())
+                return date(y, mth, d)
+        return v
+
     @field_validator("ticker")
     @classmethod
     def _ticker(cls, v: str) -> str:

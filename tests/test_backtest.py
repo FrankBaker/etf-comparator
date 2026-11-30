@@ -1,0 +1,95 @@
+from __future__ import annotations
+
+from datetime import date
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from etf_comparator.backtest import (
+    FundSeries,
+    build_panel,
+    convert,
+    growth,
+    load_events,
+    metrics,
+    rolling_cagr,
+)
+
+
+def bdays(start, n):
+    return pd.bdate_range(start, periods=n)
+
+
+def fund(ticker, idx, values, ccy="USD"):
+    return FundSeries(ticker, pd.Series(values, index=idx, name=ticker, dtype=float), ccy, "NAV")
+
+
+def test_convert_usd_to_zar_uses_latest_fix_on_or_before():
+    idx = pd.DatetimeIndex(["2026-01-05", "2026-01-06", "2026-01-07"])
+    f = fund("A", idx, [10, 10, 10])
+    fx = pd.Series([18.0, 19.0], index=pd.DatetimeIndex(["2026-01-02", "2026-01-06"]))  # no fix on 7th
+    z = convert(f, "ZAR", fx)
+    assert list(z) == [180.0, 190.0, 190.0]
+    assert list(convert(fund("B", idx, [180, 190, 190], "ZAR"), "USD", fx)) == [10.0, 10.0, 10.0]
+
+
+def test_convert_drops_days_when_fx_too_stale():
+    idx = pd.DatetimeIndex(["2026-01-05", "2026-02-05"])
+    fx = pd.Series([18.0], index=pd.DatetimeIndex(["2026-01-05"]))
+    assert len(convert(fund("A", idx, [1, 1]), "ZAR", fx)) == 1
+
+
+def test_panel_common_period_and_holiday_fill():
+    a = fund("A", bdays("2020-01-01", 300), np.linspace(100, 130, 300))
+    b_idx = bdays("2020-03-02", 200).delete(10)          # B starts later and misses a day
+    b = fund("B", b_idx, np.linspace(50, 60, 199))
+    p = build_panel([a, b], currency="USD")
+    assert p.index[0] == pd.Timestamp("2020-03-02")      # common start
+    assert p.index[-1] == b_idx[-1]                       # common end
+    assert not p.isna().any().any()
+    assert b_idx[10 - 1] < bdays("2020-03-02", 200)[10] < b_idx[10]  # the gap is filled
+    assert pd.Timestamp(bdays("2020-03-02", 200)[10]) in p.index
+
+
+def test_no_overlap_is_error():
+    a = fund("A", bdays("2020-01-01", 10), range(1, 11))
+    b = fund("B", bdays("2021-01-01", 10), range(1, 11))
+    with pytest.raises(ValueError):
+        build_panel([a, b], currency="USD")
+
+
+def test_metrics_cagr_drawdown_recovery():
+    idx = pd.DatetimeIndex(["2020-01-01", "2020-07-01", "2021-01-01", "2022-01-01", "2022-01-03"])
+    p = pd.DataFrame({"A": [100.0, 50.0, 80.0, 121.0, 121.0]}, index=idx)
+    m = metrics(p).loc["A"]
+    years = (idx[-1] - idx[0]).days / 365.25
+    assert m["total_return"] == pytest.approx(0.21)
+    assert m["cagr"] == pytest.approx(1.21 ** (1 / years) - 1)
+    assert m["max_drawdown"] == pytest.approx(-0.5)
+    assert m["drawdown_peak"] == date(2020, 1, 1)
+    assert m["drawdown_trough"] == date(2020, 7, 1)
+    assert m["recovered_on"] == date(2022, 1, 1)
+
+
+def test_metrics_never_recovered():
+    p = pd.DataFrame({"A": [100.0, 80.0, 90.0]}, index=pd.DatetimeIndex(["2020-01-01", "2020-06-01", "2021-01-01"]))
+    assert metrics(p).loc["A", "recovered_on"] is None
+
+
+def test_rolling_cagr():
+    idx = pd.date_range("2020-01-01", "2024-01-01", freq="D")
+    values = 100 * 1.10 ** ((idx - idx[0]).days / 365.25)   # steady 10% a year
+    r = rolling_cagr(pd.DataFrame({"A": values}, index=idx), years=3)["A"]
+    assert r.loc[:"2022-12-31"].isna().all()
+    assert r.iloc[-1] == pytest.approx(0.10, abs=1e-3)
+
+
+def test_growth_starts_at_base():
+    p = pd.DataFrame({"A": [2.0, 3.0]}, index=pd.DatetimeIndex(["2020-01-01", "2020-01-02"]))
+    assert list(growth(p)["A"]) == [10_000.0, 15_000.0]
+
+
+def test_events_file_loads():
+    ev = load_events()
+    assert any(e.ticker == "STXWDM" for e in ev)
