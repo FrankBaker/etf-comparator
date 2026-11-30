@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.Rhistory
+# Price cache is rebuilt by the fetch job; commit only if we decide to later
+data/prices/cache/
+# Local secrets
+.env
