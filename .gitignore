@@ -8,3 +8,6 @@ __pycache__/
 data/prices/cache/
 # Local secrets
 .env
+
+# Raw issuer downloads (imported into data/ by scripts)
+downloads/
