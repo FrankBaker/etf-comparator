@@ -38,6 +38,9 @@ Run `python scripts/validate_metadata.py` after every edit. Errors fail the run,
 | `securities_lending` | | `Y`, `N`, blank | |
 | `factsheet_url` | | URL | Where the numbers came from. |
 | `factsheet_date` | | `YYYY-MM-DD` | As-of date of the factsheet used. Flagged stale after 100 days. |
+| `pe_ratio` | | number | Fund price/earnings ratio. iShares importer fills it from the download. |
+| `pb_ratio` | | number | Fund price/book ratio. Same source. |
+| `valuation_date` | | `YYYY-MM-DD` | As-of date of the P/E and P/B figures. |
 | `notes` | | text | |
 
 Leave a value blank rather than guessing. The validator reports blanks as "incomplete".

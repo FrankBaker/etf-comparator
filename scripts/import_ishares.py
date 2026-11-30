@@ -13,8 +13,8 @@ Writes:
     data/nav/<TICKER>.csv                full daily NAV history (date,nav,currency)
 
 Without --update-metadata, differences between the file's Key Facts and etfs.csv
-are only reported. With it, ter_pct, aum_millions, aum_currency and
-factsheet_date are updated in etfs.csv. Identity fields (ISIN, policy, launch
+are only reported. With it, ter_pct, aum_millions, aum_currency,
+factsheet_date, pe_ratio, pb_ratio and valuation_date are updated in etfs.csv. Identity fields (ISIN, policy, launch
 date) are never changed automatically; mismatches there are reported as errors.
 """
 
@@ -31,6 +31,7 @@ from etf_comparator.ishares import ISharesFund, load_ishares_fund  # noqa: E402
 from etf_comparator.metadata import DATA_DIR, HOLDINGS_DIR, METADATA_CSV  # noqa: E402
 
 NAV_DIR = DATA_DIR / "nav"
+VALUATION_COLUMNS = ["pe_ratio", "pb_ratio", "valuation_date"]
 HOLDINGS_COLUMNS = ["holding_name", "holding_ticker", "weight_pct", "sector", "country", "market_currency"]
 
 
@@ -88,14 +89,20 @@ def compare_and_update(row: dict, fund: ISharesFund, update: bool) -> tuple[list
         "aum_millions": str(fund.fund_net_assets_millions) if fund.fund_net_assets_millions is not None else None,
         "aum_currency": (fund.fact("Net Assets of Fund") or "").split(" ")[0] or None,
         "factsheet_date": as_of.isoformat(),
+        "pe_ratio": f"{fund.pe_ratio:.2f}" if fund.pe_ratio is not None else None,
+        "pb_ratio": f"{fund.pb_ratio:.2f}" if fund.pb_ratio is not None else None,
+        "valuation_date": fund.valuation_date.isoformat() if fund.valuation_date else None,
     }
     for key, new in proposed.items():
         if new is None:
             continue
         old = row.get(key) or ""
         same = old == new
-        if not same and key == "ter_pct" and old:
-            same = abs(float(old) - float(new)) < 1e-9
+        if not same and key in ("ter_pct", "pe_ratio", "pb_ratio") and old:
+            try:
+                same = abs(float(old) - float(new)) < 1e-9
+            except ValueError:
+                same = False
         if not same:
             changes.append(f"{key}: {_fmt(old)} -> {new}")
             if update:
@@ -110,6 +117,9 @@ def main() -> int:
     args = parser.parse_args()
 
     fieldnames, rows = read_metadata(METADATA_CSV)
+    for col in VALUATION_COLUMNS:  # older etfs.csv files predate these columns
+        if col not in fieldnames:
+            fieldnames.insert(fieldnames.index("notes") if "notes" in fieldnames else len(fieldnames), col)
     by_isin = {r["isin"]: r for r in rows if r.get("isin")}
     failed = False
     metadata_changed = False

@@ -63,6 +63,7 @@ class ISharesFund:
     non_equity_weight_pct: float         # cash, money market, collateral (futures carry 0 weight)
     nav: list[tuple[date, float]]        # ascending by date
     nav_currency: Optional[str] = None
+    characteristics: dict[str, list[str]] = field(default_factory=dict)
     source: Optional[Path] = field(default=None, repr=False)
 
     def fact(self, key: str) -> Optional[str]:
@@ -74,6 +75,28 @@ class ISharesFund:
         if v and len(v) > 1 and v[1] and v[1].startswith("as of"):
             return parse_ishares_date(v[1].replace("as of", "").strip())
         return None
+
+    def characteristic(self, key: str) -> tuple[Optional[float], Optional[date]]:
+        """(value, as-of date) from the Portfolio Characteristics sheet, e.g. 'P/E Ratio'."""
+        v = self.characteristics.get(key)
+        if not v:
+            return None, None
+        as_of = None
+        if len(v) > 1 and v[1] and v[1].startswith("as of"):
+            as_of = parse_ishares_date(v[1].replace("as of", "").strip())
+        return _to_float(v[0]), as_of
+
+    @property
+    def pe_ratio(self) -> Optional[float]:
+        return self.characteristic("P/E Ratio")[0]
+
+    @property
+    def pb_ratio(self) -> Optional[float]:
+        return self.characteristic("P/B Ratio")[0]
+
+    @property
+    def valuation_date(self) -> Optional[date]:
+        return self.characteristic("P/E Ratio")[1] or self.characteristic("P/B Ratio")[1]
 
     @property
     def isin(self) -> Optional[str]:
@@ -179,5 +202,6 @@ def load_ishares_fund(path: Path) -> ISharesFund:
         non_equity_weight_pct=other,
         nav=nav,
         nav_currency=(facts.get("Share Class Currency") or [None])[0],
+        characteristics=_parse_key_facts(sheets.get("Portfolio Characteristics", [])),
         source=path,
     )

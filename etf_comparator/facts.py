@@ -27,6 +27,9 @@ FACT_SECTIONS: list[tuple[str, list[tuple[str, str]]]] = [
         ("tfsa_eligible", "TFSA eligible"), ("_offshore", "Uses offshore allowance"),
         ("_estate", "US estate tax exposure"), ("securities_lending", "Securities lending"),
     ]),
+    ("Valuation", [
+        ("pe_ratio", "P/E ratio"), ("pb_ratio", "P/B ratio"), ("valuation_date", "Valuation as of"),
+    ]),
     ("Concentration", [
         ("_top10", "Top-10 weight %"), ("_n_holdings", "Holdings in snapshot"), ("_holdings_date", "Holdings as of"),
     ]),
@@ -38,6 +41,9 @@ FACT_SECTIONS: list[tuple[str, list[tuple[str, str]]]] = [
 
 def fact_value(e: ETF, snap: Optional[HoldingsSnapshot], key: str) -> Optional[str]:
     """Display string for one fact, or None if blank."""
+    if key in ("pe_ratio", "pb_ratio"):
+        v = getattr(e, key)
+        return None if v is None else f"{v:.1f}"
     if key in ("_all_in_ter", "ter_pct", "tic_pct", "underlying_ter_pct"):
         v = e.all_in_ter_pct if key == "_all_in_ter" else getattr(e, key)
         return None if v is None else f"{v:.2f}"

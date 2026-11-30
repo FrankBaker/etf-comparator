@@ -126,9 +126,12 @@ class ETF(BaseModel):
     securities_lending: Optional[YesNo] = None
     factsheet_url: Optional[str] = None
     factsheet_date: Optional[date] = None
+    pe_ratio: Optional[float] = Field(default=None, gt=0, le=500)
+    pb_ratio: Optional[float] = Field(default=None, gt=0, le=100)
+    valuation_date: Optional[date] = None
     notes: Optional[str] = None
 
-    @field_validator("inception_date", "factsheet_date", mode="before")
+    @field_validator("inception_date", "factsheet_date", "valuation_date", mode="before")
     @classmethod
     def _dates(cls, v):
         """Accept YYYY-MM-DD, and DD/MM/YYYY as written by Excel with South African settings."""

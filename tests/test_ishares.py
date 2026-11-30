@@ -45,6 +45,11 @@ def make_file(tmp_path: Path, ter="0.20%", use="Accumulating") -> Path:
             _row("ISIN", "IE00B4L5Y983"),
             _row("Use of Income", use),
         ])
+        + _sheet("Portfolio Characteristics", [
+            _row("Number of Holdings", "1252", "as of 27/Nov/2026"),
+            _row("P/E Ratio", "24.01", "as of 27/Nov/2026"),
+            _row("P/B Ratio", "3.89", "as of 27/Nov/2026"),
+        ])
         + _sheet("Holdings", holdings)
         + _sheet("Historical NAVs", [_row(None, "Historical NAVs"), _row("27/Nov/2026", "139.31"),
                                      _row("26/Nov/2026", "137.31"), _row(), _row("The figures shown ...")])
@@ -73,6 +78,8 @@ def test_load_fund(tmp_path):
     assert f.non_equity_weight_pct == pytest.approx(0.30)
     assert f.nav == [(date(2026, 11, 26), 137.31), (date(2026, 11, 27), 139.31)]  # ascending
     assert f.nav_currency == "USD"
+    assert f.pe_ratio == pytest.approx(24.01) and f.pb_ratio == pytest.approx(3.89)
+    assert f.valuation_date == date(2026, 11, 27)
 
 
 def test_compare_reports_then_updates(tmp_path):
@@ -84,6 +91,7 @@ def test_compare_reports_then_updates(tmp_path):
     assert any(c.startswith("ter_pct") for c in changes)
     compare_and_update(row, f, update=True)
     assert row["ter_pct"] == "0.15" and row["aum_millions"] == "144275" and row["factsheet_date"] == "2026-11-27"
+    assert row["pe_ratio"] == "24.01" and row["pb_ratio"] == "3.89" and row["valuation_date"] == "2026-11-27"
 
 
 def test_identity_mismatch_is_error(tmp_path):
