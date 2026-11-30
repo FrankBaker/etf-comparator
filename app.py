@@ -24,7 +24,10 @@ from etf_comparator.backtest import (
     metrics,
     rolling_cagr,
 )
+from etf_comparator.facts import FACT_SECTIONS, display_name, fact_value
 from etf_comparator.metadata import latest_holdings, validate_all
+from etf_comparator.report import backtest_pdf as make_backtest_pdf
+from etf_comparator.report import facts_pdf as make_facts_pdf
 
 etfs, report = validate_all()
 events = load_events()
@@ -40,107 +43,10 @@ def has_series(t: str) -> bool:
     return (NAV_DIR / f"{t}.csv").exists() or (PRICES_DIR / f"{t}.csv").exists()
 
 
-AVAILABLE = [t for t in etfs if has_series(t)]
-MISSING = [t for t in etfs if t not in AVAILABLE]
+ALL_TICKERS = list(etfs)
 HAVE_FX = (FX_DIR / "USDZAR.csv").exists()
 USDZAR = load_fx() if HAVE_FX else None
-
-
-FACT_SECTIONS = [
-    ("Identity", [
-        ("name", "Name"), ("issuer", "Issuer"), ("isin", "ISIN"), ("exchange", "Exchange"),
-        ("yahoo_symbol", "Yahoo symbol"), ("trading_currency", "Trading currency"), ("base_currency", "Base currency"),
-    ]),
-    ("Structure", [
-        ("domicile", "Domicile"), ("structure", "Structure"), ("underlying_fund", "Underlying fund"),
-        ("index_name", "Index"), ("asset_class", "Asset class"), ("replication", "Replication"),
-        ("distribution_policy", "Distributing / accumulating"), ("distribution_frequency", "Distribution frequency"),
-    ]),
-    ("Costs (% p.a.)", [
-        ("ter_pct", "TER"), ("tic_pct", "TIC"), ("underlying_ter_pct", "Underlying fund TER"),
-        ("ter_includes_underlying", "TER includes underlying"), ("_all_in_ter", "All-in TER"),
-    ]),
-    ("Size and age", [
-        ("_aum", "Fund size (millions)"), ("inception_date", "Inception"),
-    ]),
-    ("South African investor", [
-        ("tfsa_eligible", "TFSA eligible"), ("_offshore", "Uses offshore allowance"),
-        ("_estate", "US estate tax exposure"), ("securities_lending", "Securities lending"),
-    ]),
-    ("Concentration", [
-        ("_top10", "Top-10 weight %"), ("_n_holdings", "Holdings in snapshot"), ("_holdings_date", "Holdings as of"),
-    ]),
-    ("Source", [
-        ("factsheet_date", "Factsheet date"), ("factsheet_url", "Factsheet"), ("notes", "Notes"),
-    ]),
-]
-
-
-def _fact(t: str, key: str):
-    e = etfs[t]
-    if key in ("_all_in_ter", "ter_pct", "tic_pct", "underlying_ter_pct"):
-        v = e.all_in_ter_pct if key == "_all_in_ter" else getattr(e, key)
-        return None if v is None else f"{v:.2f}"
-    if key == "_aum":
-        return f"{e.aum_millions:,.0f} {e.aum_currency or ''}".strip() if e.aum_millions is not None else None
-    if key == "_offshore":
-        return "Yes" if e.uses_offshore_allowance else "No"
-    if key == "_estate":
-        return "YES" if e.us_estate_tax_exposure else "No"
-    if key.startswith("_"):
-        snap = latest_holdings(t)
-        if snap is None:
-            return None
-        return {"_top10": f"{snap.top10_weight_pct:.1f}", "_n_holdings": len(snap.rows),
-                "_holdings_date": snap.as_of}[key]
-    v = getattr(e, key)
-    if hasattr(v, "value"):
-        v = v.value
-    if key == "factsheet_url" and v:
-        return ui.tags.a("link", href=v, target="_blank")
-    return v
-
-
-def fund_facts_table() -> ui.Tag:
-    tickers = list(etfs)
-    head = ui.tags.thead(ui.tags.tr(ui.tags.th(""), *[ui.tags.th(t) for t in tickers]))
-    body = []
-    for section, fields in FACT_SECTIONS:
-        body.append(ui.tags.tr(ui.tags.th(section, colspan=len(tickers) + 1,
-                                          style="background:#f5f5f5;padding-top:0.6em")))
-        for key, label in fields:
-            cells = []
-            for t in tickers:
-                v = _fact(t, key)
-                if v is None:
-                    v = ""
-                elif not isinstance(v, ui.Tag):
-                    v = str(v)
-                cells.append(ui.tags.td(v))
-            body.append(ui.tags.tr(ui.tags.td(label, style=f"color:{TEXT_2};white-space:nowrap"), *cells))
-    return ui.tags.table(head, ui.tags.tbody(*body), class_="table table-sm", style="font-size:0.9em")
-
-
-def _display_name(n: str) -> str:
-    # iShares files are ALL CAPS; make them readable
-    return n.title() if n.isupper() else n
-
-
-def top10_card(t: str) -> ui.Tag:
-    snap = latest_holdings(t)
-    if snap is None:
-        return ui.card(ui.card_header(t), ui.p("No holdings snapshot yet.", style=f"color:{TEXT_2}"))
-    rows = [
-        ui.tags.tr(ui.tags.td(str(i), style=f"color:{TEXT_2}"), ui.tags.td(_display_name(h["holding_name"])),
-                   ui.tags.td(f"{h['weight_pct']:.2f}%", style="text-align:right"))
-        for i, h in enumerate(snap.top10, start=1)
-    ]
-    rows.append(ui.tags.tr(ui.tags.td(""), ui.tags.td(ui.strong("Top 10 total")),
-                           ui.tags.td(ui.strong(f"{snap.top10_weight_pct:.1f}%"), style="text-align:right")))
-    return ui.card(
-        ui.card_header(ui.strong(t), ui.span(f"  as of {snap.as_of}", style=f"color:{TEXT_2};font-size:0.85em")),
-        ui.tags.table(ui.tags.tbody(*rows), class_="table table-sm", style="font-size:0.9em;margin:0"),
-    )
+SNAPS = {t: latest_holdings(t) for t in ALL_TICKERS}
 
 
 def _layout(fig: go.Figure, title: str, yfmt: str = ",.0f", ytitle: str = "") -> go.Figure:
@@ -172,34 +78,75 @@ def _pct(x, dp=1):
     return "" if pd.isna(x) else f"{x * 100:.{dp}f}%"
 
 
+def fund_facts_table(tickers: list[str]) -> ui.Tag:
+    head = ui.tags.thead(ui.tags.tr(ui.tags.th(""), *[ui.tags.th(t) for t in tickers]))
+    body = []
+    for section, fields in FACT_SECTIONS:
+        body.append(ui.tags.tr(ui.tags.th(section, colspan=len(tickers) + 1,
+                                          style="background:#f5f5f5;padding-top:0.6em")))
+        for key, label in fields:
+            cells = []
+            for t in tickers:
+                v = fact_value(etfs[t], SNAPS[t], key)
+                if key == "factsheet_url" and v:
+                    v = ui.tags.a("link", href=v, target="_blank")
+                cells.append(ui.tags.td(v or ""))
+            body.append(ui.tags.tr(ui.tags.td(label, style=f"color:{TEXT_2};white-space:nowrap"), *cells))
+    return ui.tags.table(head, ui.tags.tbody(*body), class_="table table-sm", style="font-size:0.9em")
+
+
+def top10_card(t: str) -> ui.Tag:
+    snap = SNAPS[t]
+    if snap is None:
+        return ui.card(ui.card_header(t), ui.p("No holdings snapshot yet.", style=f"color:{TEXT_2}"))
+    rows = [
+        ui.tags.tr(ui.tags.td(str(i), style=f"color:{TEXT_2}"), ui.tags.td(display_name(h["holding_name"])),
+                   ui.tags.td(f"{h['weight_pct']:.2f}%", style="text-align:right"))
+        for i, h in enumerate(snap.top10, start=1)
+    ]
+    rows.append(ui.tags.tr(ui.tags.td(""), ui.tags.td(ui.strong("Top 10 total")),
+                           ui.tags.td(ui.strong(f"{snap.top10_weight_pct:.1f}%"), style="text-align:right")))
+    return ui.card(
+        ui.card_header(ui.strong(t), ui.span(f"  as of {snap.as_of}", style=f"color:{TEXT_2};font-size:0.85em")),
+        ui.tags.table(ui.tags.tbody(*rows), class_="table table-sm", style="font-size:0.9em;margin:0"),
+    )
+
+
 # ------------------------------------------------------------------ UI
 
 sidebar = ui.sidebar(
-    ui.input_checkbox_group("tickers", "ETFs", choices=AVAILABLE, selected=AVAILABLE),
+    ui.input_checkbox_group("tickers", "ETFs", choices=ALL_TICKERS, selected=ALL_TICKERS),
+    ui.hr(),
+    ui.p(ui.strong("Backtest settings"), style="margin-bottom:0.3em"),
     ui.input_radio_buttons("ccy", "Currency", choices=["ZAR", "USD"], selected="ZAR" if HAVE_FX else "USD", inline=True),
     ui.input_date_range("dates", "Period", start=date(2000, 1, 1), end=date.today(), format="yyyy-mm-dd"),
     ui.input_numeric("rf", "Risk-free rate for Sharpe (% p.a.)", value=0.0, step=0.5),
     ui.p(
-        "The chart starts when every selected ETF has data. Drop a fund to see longer history.",
+        "The backtest starts when every selected ETF has data. Drop a fund to see longer history.",
         style=f"color:{TEXT_2};font-size:0.85em",
     ),
     width=280,
 )
 
+
+def _toolbar(button_id: str, label: str) -> ui.Tag:
+    return ui.div(ui.download_button(button_id, label, class_="btn-outline-secondary btn-sm"),
+                  style="display:flex;justify-content:flex-end;margin-bottom:0.5em")
+
+
 app_ui = ui.page_navbar(
     ui.nav_panel(
         "Backtest",
-        ui.layout_sidebar(
-            sidebar,
-            ui.output_ui("notes"),
-            output_widget("growth_chart"),
-            ui.output_data_frame("metrics_table"),
-            ui.layout_columns(output_widget("drawdown_chart"), output_widget("rolling_chart"), col_widths=[6, 6]),
-        ),
+        _toolbar("backtest_pdf", "Download PDF"),
+        ui.output_ui("notes"),
+        output_widget("growth_chart"),
+        ui.output_data_frame("metrics_table"),
+        ui.layout_columns(output_widget("drawdown_chart"), output_widget("rolling_chart"), col_widths=[6, 6]),
     ),
     ui.nav_panel(
         "Fund facts",
-        ui.h5("Top 10 holdings", style="margin-top:0.5em"),
+        _toolbar("facts_pdf", "Download PDF"),
+        ui.h5("Top 10 holdings"),
         ui.output_ui("top10"),
         ui.h5("Fund facts", style="margin-top:1.5em"),
         ui.p("From issuer factsheets. Blank cells have not been verified yet.", style=f"color:{TEXT_2}"),
@@ -207,6 +154,7 @@ app_ui = ui.page_navbar(
         ui.output_ui("issues"),
     ),
     title="ETF Comparator",
+    sidebar=sidebar,
 )
 
 
@@ -215,14 +163,28 @@ app_ui = ui.page_navbar(
 
 def server(input, output, session):
     @reactive.calc
+    def selected() -> list[str]:
+        return [t for t in input.tickers() if t in etfs]
+
+    @reactive.calc
+    def backtest_tickers() -> list[str]:
+        return [t for t in selected() if has_series(t)]
+
+    @reactive.calc
     def panel() -> pd.DataFrame:
-        tickers = list(input.tickers())
+        tickers = backtest_tickers()
         req(tickers)
         if input.ccy() == "ZAR" and USDZAR is None:
             raise ValueError("No USD/ZAR data yet. Run scripts/fetch_prices.py and push, or switch to USD.")
         start, end = input.dates()
         funds = [load_series(t) for t in tickers]
         return build_panel(funds, currency=input.ccy(), usdzar=USDZAR, start=start, end=end)
+
+    @reactive.calc
+    def metrics_df() -> pd.DataFrame:
+        return metrics(panel(), rf_annual=(input.rf() or 0) / 100)
+
+    # ---- Backtest tab
 
     @render.ui
     def notes():
@@ -234,10 +196,14 @@ def server(input, output, session):
                 class_="alert alert-danger",
             )
         msgs = []
-        if MISSING:
-            msgs.append(f"No price history yet for {', '.join(MISSING)}: run scripts/fetch_prices.py.")
+        no_data = [t for t in selected() if not has_series(t)]
+        if no_data:
+            msgs.append(f"No price history for {', '.join(no_data)}: run scripts/fetch_prices.py.")
         if not HAVE_FX:
             msgs.append("ZAR view needs USD/ZAR: run scripts/fetch_prices.py.")
+        if not backtest_tickers():
+            return ui.div(*[ui.p(m) for m in msgs + ["Select at least one ETF with price history."]],
+                          class_="alert alert-warning")
         try:
             p = panel()
         except ValueError as exc:
@@ -251,8 +217,7 @@ def server(input, output, session):
 
     @render_widget
     def growth_chart():
-        p = panel()
-        g = growth(p)
+        g = growth(panel())
         sym = "R" if input.ccy() == "ZAR" else "$"
         fig = go.Figure()
         for t in g.columns:
@@ -263,8 +228,7 @@ def server(input, output, session):
 
     @render.data_frame
     def metrics_table():
-        p = panel()
-        m = metrics(p, rf_annual=(input.rf() or 0) / 100)
+        m = metrics_df()
         out = pd.DataFrame(
             {
                 "ETF": m.index,
@@ -302,18 +266,43 @@ def server(input, output, session):
                             hovertemplate=f"{t}: %{{y:.1%}}<extra></extra>")
         return _layout(fig, "Rolling 3-year return (annualised)", yfmt=".0%")
 
+    @render.download(filename=lambda: f"etf-backtest-{'-'.join(backtest_tickers())}-{date.today()}.pdf")
+    def backtest_pdf():
+        p = panel()
+        yield make_backtest_pdf(
+            panel=p,
+            m=metrics_df(),
+            currency=input.ccy(),
+            rf_pct=input.rf() or 0.0,
+            sources={t: load_series(t).source for t in p.columns},
+            colours=COLOURS,
+            events=events,
+        )
+
+    # ---- Fund facts tab
+
     @render.ui
     def top10():
-        return ui.layout_columns(*[top10_card(t) for t in etfs], col_widths=[3] * len(etfs) if len(etfs) <= 4 else 4)
+        tickers = selected()
+        if not tickers:
+            return ui.p("Select at least one ETF.", style=f"color:{TEXT_2}")
+        return ui.layout_columns(*[top10_card(t) for t in tickers], col_widths=[3] * len(tickers))
 
     @render.ui
     def facts():
-        return fund_facts_table()
+        tickers = selected()
+        return fund_facts_table(tickers) if tickers else ui.p("")
+
+    @render.download(filename=lambda: f"etf-fund-facts-{'-'.join(selected())}-{date.today()}.pdf")
+    def facts_pdf():
+        tickers = selected()
+        req(tickers)
+        yield make_facts_pdf(tickers, etfs, SNAPS)
 
     @render.ui
     def issues():
         if not report.errors and not report.warnings:
-            return ui.p("Metadata: no issues.")
+            return ui.p("Metadata: no issues.", style=f"color:{TEXT_2}")
         items = [ui.tags.li(f"ERROR: {e}") for e in report.errors]
         items += [ui.tags.li(w) for w in report.warnings]
         return ui.tags.details(
