@@ -1,0 +1,18 @@
+ex_date,cents_per_unit,note
+2018-07-17,4.23566,period ended Jun 2018; ex-date approximated (mid month after period end)
+2019-01-17,6.79676,period ended Dec 2018; ex-date approximated (mid month after period end)
+2019-07-17,10.22,period ended Jun 2019; ex-date approximated (mid month after period end)
+2020-01-17,10.32,period ended Dec 2019; ex-date approximated (mid month after period end)
+2020-07-17,10.46,period ended Jun 2020; ex-date approximated (mid month after period end)
+2021-01-17,13.78,period ended Dec 2020; ex-date approximated (mid month after period end)
+2021-07-17,12.39,period ended Jun 2021; ex-date approximated (mid month after period end)
+2022-01-17,12.7,period ended Dec 2021; ex-date approximated (mid month after period end)
+2022-07-17,13.39,period ended Jun 2022; ex-date approximated (mid month after period end)
+2023-01-17,17.87,period ended Dec 2022; ex-date approximated (mid month after period end)
+2023-07-17,18.37,period ended Jun 2023; ex-date approximated (mid month after period end)
+2024-01-17,18.35,period ended Dec 2023; ex-date from SENS
+2024-07-17,16.58,period ended Jun 2024; ex-date from SENS
+2025-01-15,19.86,period ended Dec 2024; ex-date from SENS
+2025-07-16,20.98,"period ended Jun 2025; ex-date from SENS; source row labelled ""January 2025"", treated as June 2025 period"
+2026-01-21,19.91,period ended Dec 2025; ex-date from SENS
+2026-07-17,23.43,period ended Jun 2026; ex-date approximated (mid month after period end)

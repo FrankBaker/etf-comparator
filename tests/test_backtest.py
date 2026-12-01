@@ -113,3 +113,17 @@ def test_dividends_missing_detection():
     assert not dividends_missing(close, adj)
     short = close.iloc[:300]
     assert not dividends_missing(short, short)                  # too short to judge
+
+
+def test_series_truncated_to_distribution_coverage(tmp_path):
+    from etf_comparator.backtest import load_series
+    idx = pd.bdate_range("2015-01-01", "2024-12-31")
+    (tmp_path / "prices").mkdir(); (tmp_path / "dist").mkdir(); (tmp_path / "nav").mkdir()
+    pd.DataFrame({"date": idx.date, "close": 10.0, "adj_close": 10.0, "currency": "ZAR"}).to_csv(
+        tmp_path / "prices" / "X.csv", index=False)
+    pd.DataFrame({"ex_date": ["2022-01-19", "2022-04-20", "2022-07-20"], "cents_per_unit": [5, 5, 5]}).to_csv(
+        tmp_path / "dist" / "X.csv", index=False)
+    f = load_series("X", tmp_path / "nav", tmp_path / "prices", tmp_path / "dist", distributing=True)
+    assert f.values.index[0] >= pd.Timestamp("2021-10-01")
+    assert f.source.startswith("Price + distributions (from 2021-10")
+    assert f.values.iloc[-1] == pytest.approx(10 * 1.005 ** 3)

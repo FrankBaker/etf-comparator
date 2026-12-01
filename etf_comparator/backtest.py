@@ -110,8 +110,16 @@ def load_series(
         df = pd.read_csv(px, parse_dates=["date"])
         df = df.drop_duplicates("date", keep="last").sort_values("date").set_index("date")
         dist = load_distributions(ticker, dist_dir)
-        if dist is not None:
-            values, source = reinvest_distributions(df["close"].astype(float), dist), "Price + distributions"
+        if dist is not None and len(dist):
+            values = reinvest_distributions(df["close"].astype(float), dist)
+            # Only trust the series from one payout interval before the first recorded distribution;
+            # earlier history would silently miss dividends.
+            gap = dist["ex_date"].diff().median() if len(dist) > 1 else pd.Timedelta(days=182)
+            covered_from = dist["ex_date"].iloc[0] - gap
+            source = "Price + distributions"
+            if covered_from > values.index[0]:
+                values = values.loc[covered_from:]
+                source += f" (from {values.index[0].date()})"
         else:
             values, source = df["adj_close"], "Price"
             if distributing and dividends_missing(df["close"].astype(float), df["adj_close"].astype(float)):
