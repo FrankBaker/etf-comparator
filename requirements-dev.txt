@@ -1,3 +1,4 @@
 -r requirements.txt
 pytest>=8
 certifi>=2024.2
+yfinance>=0.2.54

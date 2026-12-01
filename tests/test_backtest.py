@@ -8,6 +8,8 @@ import pytest
 
 from etf_comparator.backtest import (
     FundSeries,
+    dividends_missing,
+    reinvest_distributions,
     build_panel,
     convert,
     growth,
@@ -93,3 +95,21 @@ def test_growth_starts_at_base():
 def test_events_file_loads():
     ev = load_events()
     assert any(e.ticker == "STXWDM" for e in ev)
+
+
+def test_reinvest_distributions():
+    idx = pd.DatetimeIndex(["2026-01-05", "2026-01-06", "2026-01-07"])
+    close = pd.Series([100.0, 98.0, 98.0], index=idx)          # drops by the 2.00 paid out
+    dist = pd.DataFrame({"ex_date": pd.to_datetime(["2026-01-06"]), "amount": [2.0]})
+    tr = reinvest_distributions(close, dist)
+    assert list(tr) == pytest.approx([100.0, 100.0, 100.0])   # total return flat, as it should be
+
+
+def test_dividends_missing_detection():
+    idx = pd.date_range("2015-01-01", "2025-01-01", freq="B")
+    close = pd.Series(100.0, index=idx)
+    assert dividends_missing(close, close)                      # adj == close over 10 years
+    adj = close * np.linspace(0.6, 1.0, len(idx))               # ~5%/yr of dividends
+    assert not dividends_missing(close, adj)
+    short = close.iloc[:300]
+    assert not dividends_missing(short, short)                  # too short to judge

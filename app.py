@@ -13,6 +13,7 @@ from shiny import App, reactive, render, req, ui
 from shinywidgets import output_widget, render_widget
 
 from etf_comparator.backtest import (
+    MISSING_DIVIDENDS,
     FX_DIR,
     NAV_DIR,
     PRICES_DIR,
@@ -37,6 +38,10 @@ PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6
 COLOURS = {t: PALETTE[i % len(PALETTE)] for i, t in enumerate(etfs)}
 TEXT_2 = "#666666"
 GRID = "#e6e6e6"
+
+
+def series(t: str):
+    return load_series(t, distributing=etfs[t].distribution_policy.value == "distributing")
 
 
 def has_series(t: str) -> bool:
@@ -177,7 +182,7 @@ def server(input, output, session):
         if input.ccy() == "ZAR" and USDZAR is None:
             raise ValueError("No USD/ZAR data yet. Run scripts/fetch_prices.py and push, or switch to USD.")
         start, end = input.dates()
-        funds = [load_series(t) for t in tickers]
+        funds = [series(t) for t in tickers]
         return build_panel(funds, currency=input.ccy(), usdzar=USDZAR, start=start, end=end)
 
     @reactive.calc
@@ -208,12 +213,23 @@ def server(input, output, session):
             p = panel()
         except ValueError as exc:
             return ui.div(*[ui.p(m) for m in msgs + [str(exc)]], class_="alert alert-warning")
-        sources = ", ".join(f"{t}: {load_series(t).source}" for t in p.columns)
+        srcs = {t: series(t).source for t in p.columns}
+        sources = ", ".join(f"{t}: {v}" for t, v in srcs.items())
+        missing = [t for t, v in srcs.items() if v == MISSING_DIVIDENDS]
+        warn = None
+        if missing:
+            warn = ui.div(
+                ui.strong(f"{', '.join(missing)}: dividends missing. "),
+                "Yahoo has no dividend data for these funds, so their returns are understated by roughly their "
+                "dividend yield each year. Add data/distributions/<TICKER>.csv to fix.",
+                class_="alert alert-warning", style="padding:0.5em 0.8em;margin-bottom:0.5em",
+            )
         msgs.append(
             f"Period {p.index[0].date()} to {p.index[-1].date()} in {input.ccy()}. Sources: {sources}. "
             "NAV = issuer net asset value; Price = exchange price, so it includes any premium or discount to NAV."
         )
-        return ui.div(*[ui.p(m, style="margin:0.2em 0") for m in msgs], style=f"color:{TEXT_2};font-size:0.9em")
+        info = ui.div(*[ui.p(m, style="margin:0.2em 0") for m in msgs], style=f"color:{TEXT_2};font-size:0.9em")
+        return ui.TagList(warn, info) if warn else info
 
     @render_widget
     def growth_chart():
@@ -274,7 +290,7 @@ def server(input, output, session):
             m=metrics_df(),
             currency=input.ccy(),
             rf_pct=input.rf() or 0.0,
-            sources={t: load_series(t).source for t in p.columns},
+            sources={t: series(t).source for t in p.columns},
             colours=COLOURS,
             events=events,
         )

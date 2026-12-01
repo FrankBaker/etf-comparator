@@ -163,10 +163,45 @@ def parse_yahoo_chart(payload: dict, symbol: str) -> PriceHistory:
     return PriceHistory(symbol=symbol, currency=ccy, rows=rows)
 
 
-def fetch_yahoo(symbol: str) -> PriceHistory:
+def _fetch_yahoo_direct(symbol: str) -> PriceHistory:
     end = int(datetime.now(tz=timezone.utc).timestamp())
     payload = json.loads(_get(YAHOO_URL.format(symbol=symbol, end=end)))
     return parse_yahoo_chart(payload, symbol)
+
+
+def _fetch_yahoo_yfinance(symbol: str) -> PriceHistory:
+    """Via the yfinance library, which handles Yahoo's cookie/crumb handshake (plain requests get 429)."""
+    import yfinance as yf
+
+    tk = yf.Ticker(symbol)
+    df = tk.history(period="max", interval="1d", auto_adjust=False, actions=False)
+    if df is None or df.empty:
+        raise ValueError(f"Yahoo {symbol}: no price data returned (yfinance)")
+    meta = getattr(tk, "history_metadata", None) or {}
+    raw_ccy = meta.get("currency") or ""
+    ccy, divisor = MINOR_UNITS.get(raw_ccy, (raw_ccy, 1.0))
+    adj_col = "Adj Close" if "Adj Close" in df.columns else "Close"
+    by_date: dict[date, tuple[float, float]] = {}
+    for ts, c, a in zip(df.index, df["Close"], df[adj_col]):
+        if c is None or a is None or c != c or a != a or c <= 0 or a <= 0:  # c != c catches NaN
+            continue
+        d = ts.date()  # index is in the exchange's own time zone
+        by_date[d] = (round(float(c) / divisor, 6), round(float(a) / divisor, 6))
+    rows = [(d, c, a) for d, (c, a) in sorted(by_date.items())]
+    if not rows:
+        raise ValueError(f"Yahoo {symbol}: all prices empty (yfinance)")
+    if not ccy:
+        raise ValueError(f"Yahoo {symbol}: currency not reported; can't tell rand from cents")
+    return PriceHistory(symbol=symbol, currency=ccy, rows=rows)
+
+
+def fetch_yahoo(symbol: str) -> PriceHistory:
+    """Prefer yfinance when installed; fall back to the direct chart API."""
+    try:
+        import yfinance  # noqa: F401
+    except ImportError:
+        return _fetch_yahoo_direct(symbol)
+    return _fetch_yahoo_yfinance(symbol)
 
 
 # ---------------------------------------------------------------- writers

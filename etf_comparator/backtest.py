@@ -2,7 +2,11 @@
 
 Series sources, in order of preference:
     data/nav/<TICKER>.csv      issuer NAV (total return for accumulating share classes)
-    data/prices/<TICKER>.csv   exchange price, adjusted close (from scripts/fetch_prices.py)
+    data/prices/<TICKER>.csv   exchange price (from scripts/fetch_prices.py):
+        + data/distributions/<TICKER>.csv  -> close price with distributions reinvested
+        otherwise                          -> Yahoo adjusted close
+    For distributing funds whose Yahoo adjusted close carries no dividends (common on the
+    JSE), the series is labelled "Price only (dividends missing)".
 FX:
     data/fx/USDZAR.csv         rand per US dollar (FRED DEXSFUS)
 
@@ -29,6 +33,7 @@ from etf_comparator.metadata import DATA_DIR
 
 NAV_DIR = DATA_DIR / "nav"
 PRICES_DIR = DATA_DIR / "prices"
+DISTRIBUTIONS_DIR = DATA_DIR / "distributions"
 FX_DIR = DATA_DIR / "fx"
 EVENTS_CSV = DATA_DIR / "metadata" / "events.csv"
 
@@ -45,7 +50,55 @@ class FundSeries:
     source: str  # "NAV" or "Price"
 
 
-def load_series(ticker: str, nav_dir: Path = NAV_DIR, prices_dir: Path = PRICES_DIR) -> FundSeries:
+MISSING_DIVIDENDS = "Price only (dividends missing)"
+
+
+def dividends_missing(close: pd.Series, adj_close: pd.Series, min_years: float = 3.0) -> bool:
+    """True if Yahoo's adjusted close carries (almost) no dividends over a long history.
+
+    A fund yielding even 1% a year would push adj/close at the start below ~0.97 after 3 years.
+    """
+    years = (close.index[-1] - close.index[0]).days / 365.25
+    if years < min_years:
+        return False
+    ratio = (adj_close / close).iloc[0]
+    return bool(ratio > 1 - 0.01 * years)
+
+
+def reinvest_distributions(close: pd.Series, dist: pd.DataFrame) -> pd.Series:
+    """Total-return index from closing prices plus cash distributions reinvested on the ex-date.
+
+    dist: columns ex_date (datetime) and amount (same units as close).
+    """
+    factor = pd.Series(1.0, index=close.index)
+    for ex, amt in zip(dist["ex_date"], dist["amount"]):
+        if ex <= close.index[0] or ex > close.index[-1]:
+            continue
+        ex_day = close.index[close.index >= ex][0]
+        factor.loc[ex_day:] *= 1 + amt / close.loc[ex_day]  # cash reinvested at the ex-date close
+    return close * factor
+
+
+def load_distributions(ticker: str, dist_dir: Path = DISTRIBUTIONS_DIR) -> Optional[pd.DataFrame]:
+    """data/distributions/<TICKER>.csv with columns ex_date, cents_per_unit (JSE) or amount (major units)."""
+    path = dist_dir / f"{ticker}.csv"
+    if not path.exists():
+        return None
+    df = pd.read_csv(path, parse_dates=["ex_date"], dayfirst=False)
+    if "amount" not in df.columns:
+        if "cents_per_unit" not in df.columns:
+            raise ValueError(f"{path.name}: needs ex_date and cents_per_unit (or amount) columns")
+        df["amount"] = df["cents_per_unit"] / 100.0
+    return df.dropna(subset=["ex_date", "amount"]).sort_values("ex_date")
+
+
+def load_series(
+    ticker: str,
+    nav_dir: Path = NAV_DIR,
+    prices_dir: Path = PRICES_DIR,
+    dist_dir: Path = DISTRIBUTIONS_DIR,
+    distributing: bool = False,
+) -> FundSeries:
     nav = nav_dir / f"{ticker}.csv"
     if nav.exists():
         df = pd.read_csv(nav, parse_dates=["date"])
@@ -55,7 +108,15 @@ def load_series(ticker: str, nav_dir: Path = NAV_DIR, prices_dir: Path = PRICES_
         if not px.exists():
             raise FileNotFoundError(f"{ticker}: no NAV or price file. Run scripts/fetch_prices.py {ticker}")
         df = pd.read_csv(px, parse_dates=["date"])
-        values, source = df.set_index("date")["adj_close"], "Price"
+        df = df.drop_duplicates("date", keep="last").sort_values("date").set_index("date")
+        dist = load_distributions(ticker, dist_dir)
+        if dist is not None:
+            values, source = reinvest_distributions(df["close"].astype(float), dist), "Price + distributions"
+        else:
+            values, source = df["adj_close"], "Price"
+            if distributing and dividends_missing(df["close"].astype(float), df["adj_close"].astype(float)):
+                source = MISSING_DIVIDENDS
+        df = df.reset_index()
     currencies = df["currency"].dropna().unique()
     if len(currencies) != 1:
         raise ValueError(f"{ticker}: expected one currency in file, found {list(currencies)}")

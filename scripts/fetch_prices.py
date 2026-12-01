@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -37,7 +38,7 @@ from etf_comparator.prices import (  # noqa: E402
     write_fx,
     write_prices,
 )
-from etf_comparator.backtest import NAV_DIR  # noqa: E402
+from etf_comparator.backtest import NAV_DIR, dividends_missing  # noqa: E402
 
 
 def main() -> int:
@@ -84,7 +85,9 @@ def main() -> int:
     else:
         tickers = [t for t in etfs if not (NAV_DIR / f"{t}.csv").exists()]
 
-    for t in tickers:
+    for i, t in enumerate(tickers):
+        if i:
+            time.sleep(2)  # be polite; Yahoo rate-limits bursts
         sym = etfs[t].yahoo_symbol
         try:
             hist = fetch_yahoo(sym)
@@ -99,6 +102,14 @@ def main() -> int:
             print(f"  check   Yahoo currency {hist.currency} differs from etfs.csv trading_currency {etfs[t].trading_currency}")
         for d, ch in largest_daily_moves(adj):
             print(f"  check   {t} moved {ch:+.1%} on {d} - bad tick or unit change?")
+        if etfs[t].distribution_policy.value == "distributing":
+            import pandas as pd
+            idx = pd.to_datetime([d for d, _, _ in hist.rows])
+            close = pd.Series([c for _, c, _ in hist.rows], index=idx)
+            adjs = pd.Series([a for _, _, a in hist.rows], index=idx)
+            if dividends_missing(close, adjs):
+                print(f"  check   {t}: Yahoo's adjusted prices carry almost no dividends. "
+                      f"Add data/distributions/{t}.csv for a true total return.")
 
     return 1 if failed else 0
 
