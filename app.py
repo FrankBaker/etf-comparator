@@ -6,6 +6,7 @@ Run locally:  shiny run --reload app.py
 from __future__ import annotations
 
 from datetime import date
+from functools import lru_cache
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -27,8 +28,6 @@ from etf_comparator.backtest import (
 )
 from etf_comparator.facts import FACT_SECTIONS, display_name, fact_value
 from etf_comparator.metadata import latest_holdings, validate_all
-from etf_comparator.report import backtest_pdf as make_backtest_pdf
-from etf_comparator.report import facts_pdf as make_facts_pdf
 
 etfs, report = validate_all()
 events = load_events()
@@ -40,8 +39,20 @@ TEXT_2 = "#666666"
 GRID = "#e6e6e6"
 
 
+@lru_cache(maxsize=None)
 def series(t: str):
+    """Each fund's series is read from disk once per app process, then reused by every session and click."""
     return load_series(t, distributing=etfs[t].distribution_policy.value == "distributing")
+
+
+@lru_cache(maxsize=256)
+def cached_panel(tickers: tuple[str, ...], ccy: str, start: date, end: date) -> pd.DataFrame:
+    return build_panel([series(t) for t in tickers], currency=ccy, usdzar=USDZAR, start=start, end=end)
+
+
+@lru_cache(maxsize=256)
+def cached_metrics(tickers: tuple[str, ...], ccy: str, start: date, end: date, rf: float) -> pd.DataFrame:
+    return metrics(cached_panel(tickers, ccy, start, end), rf_annual=rf / 100)
 
 
 def has_series(t: str) -> bool:
@@ -120,7 +131,12 @@ def top10_card(t: str) -> ui.Tag:
 # ------------------------------------------------------------------ UI
 
 sidebar = ui.sidebar(
-    ui.input_checkbox_group("tickers", "ETFs", choices=ALL_TICKERS, selected=ALL_TICKERS),
+    ui.input_checkbox_group("tickers", "ETFs", choices=ALL_TICKERS, selected=[]),
+    ui.div(
+        ui.input_action_button("select_all", "All", class_="btn-sm btn-outline-secondary"),
+        ui.input_action_button("select_none", "None", class_="btn-sm btn-outline-secondary"),
+        style="display:flex;gap:0.4em;margin-top:-0.5em",
+    ),
     ui.hr(),
     ui.p(ui.strong("Backtest settings"), style="margin-bottom:0.3em"),
     ui.input_radio_buttons("ccy", "Currency", choices=["ZAR", "USD"], selected="ZAR" if HAVE_FX else "USD", inline=True),
@@ -167,6 +183,16 @@ app_ui = ui.page_navbar(
 
 
 def server(input, output, session):
+    @reactive.effect
+    @reactive.event(input.select_all)
+    def _select_all():
+        ui.update_checkbox_group("tickers", selected=ALL_TICKERS)
+
+    @reactive.effect
+    @reactive.event(input.select_none)
+    def _select_none():
+        ui.update_checkbox_group("tickers", selected=[])
+
     @reactive.calc
     def selected() -> list[str]:
         return [t for t in input.tickers() if t in etfs]
@@ -182,12 +208,15 @@ def server(input, output, session):
         if input.ccy() == "ZAR" and USDZAR is None:
             raise ValueError("No USD/ZAR data yet. Run scripts/fetch_prices.py and push, or switch to USD.")
         start, end = input.dates()
-        funds = [series(t) for t in tickers]
-        return build_panel(funds, currency=input.ccy(), usdzar=USDZAR, start=start, end=end)
+        return cached_panel(tuple(tickers), input.ccy(), start, end)
 
     @reactive.calc
     def metrics_df() -> pd.DataFrame:
-        return metrics(panel(), rf_annual=(input.rf() or 0) / 100)
+        tickers = backtest_tickers()
+        req(tickers)
+        start, end = input.dates()
+        panel()  # surfaces the same errors as the charts
+        return cached_metrics(tuple(tickers), input.ccy(), start, end, float(input.rf() or 0))
 
     # ---- Backtest tab
 
@@ -206,6 +235,9 @@ def server(input, output, session):
             msgs.append(f"No price history for {', '.join(no_data)}: run scripts/fetch_prices.py.")
         if not HAVE_FX:
             msgs.append("ZAR view needs USD/ZAR: run scripts/fetch_prices.py.")
+        if not selected():
+            return ui.div("Tick the ETFs you want to compare in the sidebar (or click All).",
+                          class_="alert alert-info", style="padding:0.6em 0.9em")
         if not backtest_tickers():
             return ui.div(*[ui.p(m) for m in msgs + ["Select at least one ETF with price history."]],
                           class_="alert alert-warning")
@@ -284,6 +316,8 @@ def server(input, output, session):
 
     @render.download(filename=lambda: f"etf-backtest-{'-'.join(backtest_tickers())}-{date.today()}.pdf")
     def backtest_pdf():
+        from etf_comparator.report import backtest_pdf as make_backtest_pdf  # loaded on first download only
+
         p = panel()
         yield make_backtest_pdf(
             panel=p,
@@ -301,7 +335,8 @@ def server(input, output, session):
     def top10():
         tickers = selected()
         if not tickers:
-            return ui.p("Select at least one ETF.", style=f"color:{TEXT_2}")
+            return ui.div("Tick the ETFs you want to see in the sidebar (or click All).",
+                          class_="alert alert-info", style="padding:0.6em 0.9em")
         return ui.layout_columns(*[top10_card(t) for t in tickers], col_widths=[3] * len(tickers))
 
     @render.ui
@@ -311,6 +346,8 @@ def server(input, output, session):
 
     @render.download(filename=lambda: f"etf-fund-facts-{'-'.join(selected())}-{date.today()}.pdf")
     def facts_pdf():
+        from etf_comparator.report import facts_pdf as make_facts_pdf  # loaded on first download only
+
         tickers = selected()
         req(tickers)
         yield make_facts_pdf(tickers, etfs, SNAPS)
