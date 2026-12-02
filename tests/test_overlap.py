@@ -21,6 +21,8 @@ def test_company_key_matches_issuer_spellings():
     assert company_key("EXXONMOBIL HOLDINGS CORP") == company_key("ExxonMobil Holdings Corp.")
     assert company_key("ALPHABET CLASS A") != company_key("ALPHABET CLASS C")
     assert company_key("Woolworths Holdings Ltd") != company_key("WOOLWORTHS GROUP")
+    assert company_key("Merck & Co Inc/NJ") == company_key("MERCK & CO INC")
+    assert company_key("Coca-Cola Co/The") == company_key("COCA-COLA")
 
 
 def test_overlap_is_sum_of_minimum_weights():
@@ -65,3 +67,15 @@ def test_us_holdings_csv(tmp_path):
     assert f.holdings[0]["country"] == "United States"
     assert f.non_equity_weight_pct == pytest.approx(0.20)
     assert f.nav == []
+
+
+def test_wisdomtree_holdings_csv(tmp_path):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from import_wisdomtree import parse_wisdomtree_holdings, ticker_from_name
+    p = tmp_path / "fund-holdings-1000494-DGRA.csv"
+    p.write_text("Sector,Name,Weight\nIT,Apple Inc,6.31%\nIT,Microsoft Corp,7.40%\nEnergy,NOV Inc,0.01%\n")
+    rows = parse_wisdomtree_holdings(p)
+    assert [r["holding_name"] for r in rows] == ["Microsoft Corp", "Apple Inc", "NOV Inc"]
+    assert rows[0]["weight_pct"] == pytest.approx(7.40)
+    assert ticker_from_name(p) == "DGRA"

@@ -34,6 +34,8 @@ _ALIASES = {
 
 
 def company_key(name: str) -> str:
+    # WisdomTree/Bloomberg style suffixes: "Coca-Cola Co/The", "Merck & Co Inc/NJ"
+    name = re.sub(r"/[A-Za-z]{1,4}\s*$", "", name.strip())
     s = name.upper().replace("&", " ")
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
     words = [w for w in s.split() if w not in _SUFFIXES]
