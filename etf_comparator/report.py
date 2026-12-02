@@ -93,7 +93,7 @@ def _chart(df: pd.DataFrame, colours: dict[str, str], title: str, yfmt, width_mm
         ts = pd.Timestamp(ev.when)
         if ev.ticker in df.columns and df.index[0] <= ts <= df.index[-1]:
             ax.axvline(ts, color="#666666", linewidth=0.7, linestyle=":")
-            ax.annotate(f"{ev.ticker}: underlying switch", (ts, 1), xycoords=("data", "axes fraction"),
+            ax.annotate(f"{ev.ticker}: fund change", (ts, 1), xycoords=("data", "axes fraction"),
                         ha="right", va="top", fontsize=6, color="#666666", xytext=(-2, -2),
                         textcoords="offset points")
     ax.set_title(title, loc="left", fontsize=8.5, color="#191919", pad=16)

@@ -167,7 +167,13 @@ def main() -> int:
             print("  (US holdings CSV: holdings only; prices come from scripts/fetch_prices.py)")
             continue
 
-        npath = write_nav(ticker, fund, NAV_DIR) if fund.nav else None
+        if fund.use_of_income == "distributing" or row.get("distribution_policy") == "distributing":
+            # A distributing share class's NAV drops on each payout: it is not a total-return series.
+            print("  NAV       skipped: distributing share class (NAV excludes paid-out dividends); "
+                  "the backtest uses Yahoo adjusted prices instead")
+            npath = None
+        else:
+            npath = write_nav(ticker, fund, NAV_DIR) if fund.nav else None
         if npath is not None:
             print(
                 f"  NAV       {len(fund.nav)} days {fund.nav[0][0]} .. {fund.nav[-1][0]} ({fund.nav_currency})"

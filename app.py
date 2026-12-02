@@ -90,7 +90,7 @@ def _add_events(fig: go.Figure, tickers: list[str], start: pd.Timestamp, end: pd
         ts = pd.Timestamp(ev.when)
         if ev.ticker in tickers and start <= ts <= end:
             fig.add_vline(x=ts, line=dict(color=TEXT_2, width=1, dash="dot"))
-            fig.add_annotation(x=ts, y=1, yref="paper", text=f"{ev.ticker}: underlying switch",
+            fig.add_annotation(x=ts, y=1, yref="paper", text=f"{ev.ticker}: fund change",
                                hovertext=ev.description, showarrow=False, xanchor="right", yanchor="bottom",
                                font=dict(size=11, color=TEXT_2))
 
