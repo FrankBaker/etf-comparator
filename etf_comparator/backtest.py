@@ -35,6 +35,13 @@ NAV_DIR = DATA_DIR / "nav"
 PRICES_DIR = DATA_DIR / "prices"
 DISTRIBUTIONS_DIR = DATA_DIR / "distributions"
 FX_DIR = DATA_DIR / "fx"
+RATES_DIR = DATA_DIR / "rates"
+
+# Risk-free (cash) rate per backtest currency: FRED series id and a plain description.
+RISK_FREE_SERIES = {
+    "USD": ("DTB3", "US 3-month Treasury bills"),
+    "ZAR": ("INTGSTZAM193N", "SA treasury bills"),
+}
 EVENTS_CSV = DATA_DIR / "metadata" / "events.csv"
 
 SUPPORTED_CURRENCIES = ("ZAR", "USD")
@@ -287,3 +294,37 @@ def load_events(path: Path = EVENTS_CSV) -> list[Event]:
             for r in csv.DictReader(fh)
             if r.get("ticker") and r.get("date")
         ]
+
+
+# ---------------------------------------------------------------- risk-free rate
+
+
+def load_rates(currency: str, rates_dir: Path = RATES_DIR) -> Optional[pd.Series]:
+    """Annual cash rate in % for the currency (data/rates/<CCY>.csv), or None if not fetched yet."""
+    path = rates_dir / f"{currency}.csv"
+    if not path.exists():
+        return None
+    s = pd.read_csv(path, parse_dates=["date"]).set_index("date")["rate_pct"].sort_index().astype(float)
+    return s[~s.index.duplicated(keep="last")]
+
+
+@dataclass
+class CashReturn:
+    cagr: float                # annualised return of rolling cash at the historical rates (decimal)
+    last_rate_date: date       # latest observation used
+    carried_forward_days: int  # days at the end of the period beyond the last observation
+
+
+def cash_return(rates_pct: pd.Series, start: pd.Timestamp, end: pd.Timestamp) -> CashReturn:
+    """Grow 1 unit of cash day by day at the prevailing annual rate between start and end.
+
+    Monthly or patchy series are carried forward to each day; the period before the first
+    observation uses the first value.
+    """
+    days = pd.date_range(start, end, freq="D")
+    daily = rates_pct.reindex(rates_pct.index.union(days)).sort_index().ffill().bfill().reindex(days)
+    growth = float(np.prod(1 + daily.iloc[1:].to_numpy() / 100 / 365))
+    years = (end - start).days / 365.25
+    cagr = growth ** (1 / years) - 1 if years > 0 else 0.0
+    last = rates_pct.index[rates_pct.index <= end].max() if (rates_pct.index <= end).any() else rates_pct.index[0]
+    return CashReturn(cagr=cagr, last_rate_date=last.date(), carried_forward_days=max(0, (end - last).days))

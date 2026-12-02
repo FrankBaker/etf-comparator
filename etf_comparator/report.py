@@ -131,6 +131,7 @@ def backtest_pdf(
     colours: dict[str, str],
     events: list[Event],
     basis_label: str = "total return",
+    rf_label: Optional[str] = None,
 ) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm,
@@ -140,7 +141,7 @@ def backtest_pdf(
     story = _header(
         f"ETF backtest: {', '.join(panel.columns)}",
         f"{panel.index[0].date()} to {panel.index[-1].date()}  ·  {currency}, {basis_label}  ·  "
-        f"Sharpe uses a risk-free rate of {rf_pct:.2f}% p.a.",
+        f"Sharpe uses a risk-free rate of {rf_pct:.2f}% p.a." + (f" ({rf_label})" if rf_label else ""),
     )
 
     g = growth(panel)

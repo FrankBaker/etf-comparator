@@ -9,7 +9,8 @@ Run on your own machine; the hosted app only reads the files this writes.
     python scripts/fetch_prices.py --fx-file ~/Downloads/DEXSFUS.csv
                                                 # use a FRED CSV downloaded in the browser
 
-USD/ZAR uses the FRED API if FRED_API_KEY is set in the environment (recommended;
+USD/ZAR and the cash rates used for Sharpe ratios (US 3-month T-bills, SA treasury
+bills -> data/rates/) use the FRED API if FRED_API_KEY is set in the environment (recommended;
 free key from fred.stlouisfed.org), otherwise FRED's CSV download.
 
 Writes data/fx/USDZAR.csv and data/prices/<TICKER>.csv (date, close, adj_close, currency).
@@ -38,7 +39,7 @@ from etf_comparator.prices import (  # noqa: E402
     write_fx,
     write_prices,
 )
-from etf_comparator.backtest import NAV_DIR, dividends_missing  # noqa: E402
+from etf_comparator.backtest import NAV_DIR, RATES_DIR, RISK_FREE_SERIES, dividends_missing  # noqa: E402
 
 
 def main() -> int:
@@ -70,6 +71,20 @@ def main() -> int:
             print("          Workaround: download " + FRED_URL.format(series=FRED_USDZAR))
             print("          in your browser, then: python scripts/fetch_prices.py --fx-file ~/Downloads/<file>.csv")
             failed = True
+
+    if not args.skip_fx:
+        for ccy, (series_id, label) in RISK_FREE_SERIES.items():
+            try:
+                rows = fetch_fred(series_id)
+                RATES_DIR.mkdir(parents=True, exist_ok=True)
+                path = RATES_DIR / f"{ccy}.csv"
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write("date,rate_pct\n")
+                    fh.writelines(f"{d.isoformat()},{v}\n" for d, v in rows)
+                print(f"{ccy} cash  {summarise(rows)} ({label}, FRED {series_id})  -> data/rates/{ccy}.csv")
+            except Exception as exc:  # noqa: BLE001
+                print(f"ERROR     {ccy} risk-free rate ({series_id}): {exc}")
+                failed = True
 
     if args.fx_only:
         return 1 if failed else 0

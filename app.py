@@ -15,13 +15,16 @@ from shinywidgets import output_widget, render_widget
 
 from etf_comparator.backtest import (
     MISSING_DIVIDENDS,
+    RISK_FREE_SERIES,
     FX_DIR,
     NAV_DIR,
     PRICES_DIR,
     build_panel,
+    cash_return,
     growth,
     load_events,
     load_fx,
+    load_rates,
     load_series,
     metrics,
     rolling_cagr,
@@ -66,6 +69,8 @@ def has_series(t: str) -> bool:
 ALL_TICKERS = list(etfs)
 HAVE_FX = (FX_DIR / "USDZAR.csv").exists()
 USDZAR = load_fx() if HAVE_FX else None
+RATES = {ccy: load_rates(ccy) for ccy in RISK_FREE_SERIES}
+HAVE_RATES = all(r is not None for r in RATES.values())
 SNAPS = {t: latest_holdings(t) for t in ALL_TICKERS}
 OVERLAP = overlap_matrix(SNAPS)  # all pairs, computed once per app process
 
@@ -197,7 +202,11 @@ sidebar = ui.sidebar(
                            selected="total"),
     ui.input_radio_buttons("ccy", "Currency", choices=["ZAR", "USD"], selected="ZAR" if HAVE_FX else "USD", inline=True),
     ui.input_date_range("dates", "Period", start=date(2000, 1, 1), end=date.today(), format="yyyy-mm-dd"),
-    ui.input_numeric("rf", "Risk-free rate for Sharpe (% p.a.)", value=0.0, step=0.5),
+    ui.input_radio_buttons("rf_mode", "Risk-free rate for Sharpe",
+                           choices={"hist": "Historical T-bill rates", "fixed": "Fixed rate"},
+                           selected="hist" if HAVE_RATES else "fixed"),
+    ui.panel_conditional("input.rf_mode === 'fixed'",
+                         ui.input_numeric("rf", "Fixed rate (% p.a.)", value=0.0, step=0.5)),
     ui.p(
         "The backtest starts when every selected ETF has data. Drop a fund to see longer history.",
         style=f"color:{TEXT_2};font-size:0.85em",
@@ -274,12 +283,28 @@ def server(input, output, session):
         return cached_panel(tuple(tickers), input.ccy(), start, end, input.basis())
 
     @reactive.calc
+    def risk_free() -> tuple[float, str]:
+        """(annual risk-free rate in %, description) for the backtest period and currency."""
+        p = panel()
+        ccy = input.ccy()
+        rates = RATES.get(ccy)
+        if input.rf_mode() == "hist" and rates is not None:
+            cr = cash_return(rates, p.index[0], p.index[-1])
+            label = (f"{RISK_FREE_SERIES[ccy][1]}, which returned {cr.cagr * 100:.2f}% a year over this period")
+            if cr.carried_forward_days > 31:
+                label += f" (latest rate {cr.last_rate_date}, carried forward)"
+            return round(cr.cagr * 100, 4), label
+        rf = float(input.rf() or 0)
+        note = "" if input.rf_mode() == "fixed" else " (historical rates not fetched yet: run scripts/fetch_prices.py)"
+        return rf, f"a fixed {rf:.2f}% a year{note}"
+
+    @reactive.calc
     def metrics_df() -> pd.DataFrame:
         tickers = backtest_tickers()
         req(tickers)
         start, end = input.dates()
         panel()  # surfaces the same errors as the charts
-        return cached_metrics(tuple(tickers), input.ccy(), start, end, input.basis(), float(input.rf() or 0))
+        return cached_metrics(tuple(tickers), input.ccy(), start, end, input.basis(), risk_free()[0])
 
     # ---- Backtest tab
 
@@ -324,6 +349,7 @@ def server(input, output, session):
             msgs.append("Price only: distributing funds show capital growth alone."
                         + (f" {', '.join(acc)} {'reinvests' if len(acc) == 1 else 'reinvest'} dividends inside the fund, "
                            f"so {'it is' if len(acc) == 1 else 'they are'} unchanged." if acc else ""))
+        msgs.append(f"Sharpe's risk-free return: {risk_free()[1]}.")
         msgs.append(
             f"Period {p.index[0].date()} to {p.index[-1].date()} in {input.ccy()}, "
             f"{BASIS_LABEL[input.basis()]}. Sources: {sources}. "
@@ -392,7 +418,8 @@ def server(input, output, session):
             panel=p,
             m=metrics_df(),
             currency=input.ccy(),
-            rf_pct=input.rf() or 0.0,
+            rf_pct=risk_free()[0],
+            rf_label=risk_free()[1] if input.rf_mode() == "hist" and RATES.get(input.ccy()) is not None else None,
             sources={t: series(t, input.basis()).source for t in p.columns},
             basis_label=BASIS_LABEL[input.basis()],
             colours=COLOURS,

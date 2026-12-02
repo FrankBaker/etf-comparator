@@ -145,3 +145,16 @@ def test_price_basis_excludes_distributions(tmp_path):
     # accumulating fund: identical on both bases
     acc = load_series("D", tmp_path / "nav", tmp_path / "prices", tmp_path / "dist", distributing=False, basis="price")
     assert acc.values.iloc[-1] == pytest.approx(10.0) and acc.source == "Price"
+
+
+def test_cash_return_constant_and_monthly_rates():
+    from etf_comparator.backtest import cash_return
+    rates = pd.Series([5.0], index=pd.DatetimeIndex(["2000-01-01"]))
+    cr = cash_return(rates, pd.Timestamp("2020-01-01"), pd.Timestamp("2025-01-01"))
+    assert cr.cagr == pytest.approx(np.exp(0.05 * 365 / 365.25) - 1, abs=2e-4)   # daily compounding of 5%
+    assert cr.carried_forward_days > 365 * 5 - 5
+    # 0% for the first half, 10% for the second: about 5% a year overall
+    monthly = pd.Series([0.0, 10.0], index=pd.DatetimeIndex(["2020-01-01", "2021-01-01"]))
+    cr2 = cash_return(monthly, pd.Timestamp("2020-01-01"), pd.Timestamp("2022-01-01"))
+    assert 0.045 < cr2.cagr < 0.055
+    assert cr2.last_rate_date == date(2021, 1, 1)

@@ -65,7 +65,8 @@ Fetches USD/ZAR from FRED and Yahoo prices for every ETF without an issuer NAV f
 - Total return: issuer NAV for accumulating iShares funds, Yahoo adjusted close otherwise.
 - USD series are converted to ZAR with the latest FRED USD/ZAR fix on or before each date.
 - The comparison period starts when every selected ETF has data.
-- Volatility and Sharpe use weekly returns, because JSE, LSE and the New York FX fix close at different times. Sharpe uses CAGR minus the risk-free rate you enter.
+- Volatility and Sharpe use weekly returns, because JSE, LSE and the New York FX fix close at different times.
+- Sharpe = (CAGR - cash return) / volatility. By default "cash" is rolled at the historical T-bill rate for the backtest currency over the same period (US 3-month T-bills for USD, FRED DTB3; SA treasury bills for ZAR, FRED INTGSTZAM193N, monthly with a lag of a few months, carried forward). A fixed rate can be entered instead.
 
 ## Run the app locally
 
