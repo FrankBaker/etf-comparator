@@ -84,11 +84,16 @@ def _table_style(header_rows: int = 1) -> TableStyle:
 # ------------------------------------------------------------------ charts
 
 
+_MPL_DASH = {"solid": "-", "dash": (0, (5, 2)), "dot": (0, (1, 1.5)), "dashdot": (0, (5, 1.5, 1, 1.5)),
+             "longdash": (0, (9, 2)), "longdashdot": (0, (9, 2, 1, 2))}
+
+
 def _chart(df: pd.DataFrame, colours: dict[str, str], title: str, yfmt, width_mm: float, height_mm: float,
-           events: Optional[list[Event]] = None) -> Image:
+           events: Optional[list[Event]] = None, dashes: Optional[dict[str, str]] = None) -> Image:
     fig, ax = plt.subplots(figsize=(width_mm / 25.4, height_mm / 25.4), dpi=200)
     for t in df.columns:
-        ax.plot(df.index, df[t], color=colours.get(t, "#257de0"), linewidth=1.1, label=t)
+        ax.plot(df.index, df[t], color=colours.get(t, "#257de0"), linewidth=1.1, label=t,
+                linestyle=_MPL_DASH.get((dashes or {}).get(t, "solid"), "-"))
     for ev in events or []:
         ts = pd.Timestamp(ev.when)
         if ev.ticker in df.columns and df.index[0] <= ts <= df.index[-1]:
@@ -132,6 +137,7 @@ def backtest_pdf(
     events: list[Event],
     basis_label: str = "total return",
     rf_label: Optional[str] = None,
+    dashes: Optional[dict[str, str]] = None,
 ) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm,
@@ -146,7 +152,7 @@ def backtest_pdf(
 
     g = growth(panel)
     story.append(_chart(g, colours, f"Growth of {sym}10,000", FuncFormatter(lambda v, _: f"{sym}{v:,.0f}"),
-                        w, 72, events))
+                        w, 72, events, dashes))
     story.append(Spacer(1, 3 * mm))
 
     head = ["ETF", "Total return", "CAGR", "Volatility", "Sharpe", "Max drawdown", "Peak to trough",
@@ -167,11 +173,12 @@ def backtest_pdf(
     story += [t, Spacer(1, 4 * mm)]
 
     dd = panel / panel.cummax() - 1
-    story.append(_chart(dd, colours, "Drawdown from previous high", PercentFormatter(1.0, decimals=0), w, 54))
+    story.append(_chart(dd, colours, "Drawdown from previous high", PercentFormatter(1.0, decimals=0), w, 54,
+                        dashes=dashes))
     roll = rolling_cagr(panel, years=3).dropna(how="all")
     if not roll.empty:
         story.append(_chart(roll, colours, "Rolling 3-year return (annualised)", PercentFormatter(1.0, decimals=0),
-                            w, 54))
+                            w, 54, dashes=dashes))
 
     src = "; ".join(f"{k}: {v}" for k, v in sources.items())
     story += [

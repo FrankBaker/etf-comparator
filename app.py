@@ -36,9 +36,19 @@ from etf_comparator.metadata import latest_holdings, validate_all
 etfs, report = validate_all()
 events = load_events()
 
-# Fixed categorical order (validated palette): colour follows the ETF, never its rank.
+# Validated categorical palette. With more funds than hues, a colour per fund can't stay distinct,
+# so colours go to the *selected* funds in etfs.csv order: the first three (blue, orange, aqua) are
+# the trio that stays distinct for colour-blind viewers too; from the fourth on, lines also get a
+# dash pattern so near-identical hues (orange/yellow, aqua/green) remain separable.
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-COLOURS = {t: PALETTE[i % len(PALETTE)] for i, t in enumerate(etfs)}
+DASHES = ["solid", "solid", "solid", "dash", "dot", "dashdot", "longdash", "longdashdot"]
+
+
+def line_styles(tickers) -> dict[str, tuple[str, str]]:
+    """{ticker: (colour, plotly dash)} for the funds on the chart, in etfs.csv order."""
+    ordered = [t for t in etfs if t in set(tickers)]
+    return {t: (PALETTE[i % len(PALETTE)], DASHES[i % len(DASHES)] if i < len(DASHES) else "dash")
+            for i, t in enumerate(ordered)}
 TEXT_2 = "#666666"
 GRID = "#e6e6e6"
 
@@ -361,10 +371,12 @@ def server(input, output, session):
     @render_widget
     def growth_chart():
         g = growth(panel())
+        st = line_styles(g.columns)
         sym = "R" if input.ccy() == "ZAR" else "$"
         fig = go.Figure()
         for t in g.columns:
-            fig.add_scatter(x=g.index, y=g[t], name=t, mode="lines", line=dict(color=COLOURS[t], width=2),
+            fig.add_scatter(x=g.index, y=g[t], name=t, mode="lines",
+                            line=dict(color=st[t][0], dash=st[t][1], width=2),
                             hovertemplate=f"{t}: {sym}%{{y:,.0f}}<extra></extra>")
         _add_events(fig, list(g.columns), g.index[0], g.index[-1])
         return _layout(fig, f"Growth of {sym}10,000 ({input.ccy()}, {BASIS_LABEL[input.basis()]})")
@@ -391,21 +403,25 @@ def server(input, output, session):
     def drawdown_chart():
         p = panel()
         dd = p / p.cummax() - 1
+        st = line_styles(dd.columns)
         fig = go.Figure()
         for t in dd.columns:
-            fig.add_scatter(x=dd.index, y=dd[t], name=t, mode="lines", line=dict(color=COLOURS[t], width=2),
+            fig.add_scatter(x=dd.index, y=dd[t], name=t, mode="lines",
+                            line=dict(color=st[t][0], dash=st[t][1], width=2),
                             hovertemplate=f"{t}: %{{y:.1%}}<extra></extra>")
         return _layout(fig, "Drawdown from previous high", yfmt=".0%")
 
     @render_widget
     def rolling_chart():
         r = rolling_cagr(panel(), years=3).dropna(how="all")
+        st = line_styles(r.columns)
         fig = go.Figure()
         if r.empty:
             fig.add_annotation(text="Needs more than 3 years of common history", showarrow=False,
                                x=0.5, y=0.5, xref="paper", yref="paper", font=dict(color=TEXT_2))
         for t in r.columns:
-            fig.add_scatter(x=r.index, y=r[t], name=t, mode="lines", line=dict(color=COLOURS[t], width=2),
+            fig.add_scatter(x=r.index, y=r[t], name=t, mode="lines",
+                            line=dict(color=st[t][0], dash=st[t][1], width=2),
                             hovertemplate=f"{t}: %{{y:.1%}}<extra></extra>")
         return _layout(fig, "Rolling 3-year return (annualised)", yfmt=".0%")
 
@@ -422,7 +438,8 @@ def server(input, output, session):
             rf_label=risk_free()[1] if input.rf_mode() == "hist" and RATES.get(input.ccy()) is not None else None,
             sources={t: series(t, input.basis()).source for t in p.columns},
             basis_label=BASIS_LABEL[input.basis()],
-            colours=COLOURS,
+            colours={t: c for t, (c, _) in line_styles(p.columns).items()},
+            dashes={t: d for t, (_, d) in line_styles(p.columns).items()},
             events=events,
         )
 
