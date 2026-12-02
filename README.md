@@ -52,6 +52,22 @@ This writes the holdings snapshot and the full daily NAV history (`data/nav/<TIC
 
 Leave fields blank rather than guessing. The validator lists what's missing and what's gone stale (more than 100 days old).
 
+## Weekly refresh (one command)
+
+```bash
+scripts/weekly_update.sh          # fetch, validate, test, then asks before commit + push
+scripts/weekly_update.sh --yes    # same, without asking
+```
+
+It stops without committing if any step fails (for example a Yahoo 429), and lists any `ERROR` or `check` lines from the fetch.
+
+## Weekly refresh
+
+```bash
+./scripts/weekly_update.sh            # fetch, validate, test, then asks before commit + push
+./scripts/weekly_update.sh --no-push  # checks only
+```
+
 ## Refresh prices and exchange rates
 
 ```bash
