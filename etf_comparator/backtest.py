@@ -98,7 +98,14 @@ def load_series(
     prices_dir: Path = PRICES_DIR,
     dist_dir: Path = DISTRIBUTIONS_DIR,
     distributing: bool = False,
+    basis: str = "total",
 ) -> FundSeries:
+    """basis="total": dividends reinvested (default). basis="price": capital growth only.
+
+    Accumulating funds reinvest inside the fund, so their NAV/price is the same on both bases.
+    """
+    if basis not in ("total", "price"):
+        raise ValueError('basis must be "total" or "price"')
     nav = nav_dir / f"{ticker}.csv"
     if nav.exists():
         df = pd.read_csv(nav, parse_dates=["date"])
@@ -110,7 +117,9 @@ def load_series(
         df = pd.read_csv(px, parse_dates=["date"])
         df = df.drop_duplicates("date", keep="last").sort_values("date").set_index("date")
         dist = load_distributions(ticker, dist_dir)
-        if dist is not None and len(dist):
+        if basis == "price" and distributing:
+            values, source = df["close"], "Price only (distributions excluded)"
+        elif dist is not None and len(dist):
             values = reinvest_distributions(df["close"].astype(float), dist)
             # Only trust the series from one payout interval before the first recorded distribution;
             # earlier history would silently miss dividends.

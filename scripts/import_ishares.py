@@ -5,6 +5,10 @@ downloads/, then:
 
     python scripts/import_ishares.py downloads/*.xls
     python scripts/import_ishares.py downloads/*.xls --update-metadata
+    python scripts/import_ishares.py downloads/URTH_holdings.csv     # iShares US holdings CSV
+
+US-site holdings CSVs carry no ISIN, so they are matched to etfs.csv by fund name
+(or pass --ticker). They give holdings only: no NAV history or key facts.
 
 The ETF is matched to etfs.csv by ISIN, so file names don't matter.
 
@@ -27,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from etf_comparator.ishares import ISharesFund, load_ishares_fund  # noqa: E402
+from etf_comparator.ishares import ISharesFund, load_ishares_fund, load_ishares_us_holdings_csv  # noqa: E402
 from etf_comparator.metadata import DATA_DIR, HOLDINGS_DIR, METADATA_CSV  # noqa: E402
 
 NAV_DIR = DATA_DIR / "nav"
@@ -114,6 +118,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--update-metadata", action="store_true", help="write TER/AUM/factsheet_date into etfs.csv")
+    parser.add_argument("--ticker", help="etfs.csv ticker for a US holdings CSV whose fund name doesn't match")
     args = parser.parse_args()
 
     fieldnames, rows = read_metadata(METADATA_CSV)
@@ -126,20 +131,30 @@ def main() -> int:
 
     for path in args.files:
         print(f"\n== {path.name}")
+        us_csv = path.suffix.lower() == ".csv"
         try:
-            fund = load_ishares_fund(path)
+            fund = load_ishares_us_holdings_csv(path) if us_csv else load_ishares_fund(path)
         except Exception as exc:  # noqa: BLE001 - report and carry on with other files
             print(f"  ERROR could not read file: {exc}")
             failed = True
             continue
 
-        row = by_isin.get(fund.isin)
-        if row is None:
-            print(f"  ERROR ISIN {fund.isin} ({fund.name}) is not in etfs.csv. Add a row for it first.")
-            failed = True
-            continue
+        if us_csv:
+            by_ticker = {r["ticker"]: r for r in rows}
+            by_name = {r["name"].strip().lower(): r for r in rows}
+            row = by_ticker.get(args.ticker) if args.ticker else by_name.get(fund.name.strip().lower())
+            if row is None:
+                print(f"  ERROR '{fund.name}' doesn't match a name in etfs.csv; rerun with --ticker <TICKER>")
+                failed = True
+                continue
+        else:
+            row = by_isin.get(fund.isin)
+            if row is None:
+                print(f"  ERROR ISIN {fund.isin} ({fund.name}) is not in etfs.csv. Add a row for it first.")
+                failed = True
+                continue
         ticker = row["ticker"]
-        print(f"  {fund.name}  ->  {ticker}  (ISIN {fund.isin})")
+        print(f"  {fund.name}  ->  {ticker}" + ("" if us_csv else f"  (ISIN {fund.isin})"))
 
         hpath = write_holdings(ticker, fund, HOLDINGS_DIR)
         top10 = sum(h["weight_pct"] for h in fund.holdings[:10])
@@ -148,8 +163,12 @@ def main() -> int:
             f"top-10 {top10:.1f}%, cash/other {fund.non_equity_weight_pct:.2f}%  -> {hpath.relative_to(DATA_DIR.parent)}"
         )
 
-        npath = write_nav(ticker, fund, NAV_DIR)
-        if fund.nav:
+        if us_csv:
+            print("  (US holdings CSV: holdings only; prices come from scripts/fetch_prices.py)")
+            continue
+
+        npath = write_nav(ticker, fund, NAV_DIR) if fund.nav else None
+        if npath is not None:
             print(
                 f"  NAV       {len(fund.nav)} days {fund.nav[0][0]} .. {fund.nav[-1][0]} ({fund.nav_currency})"
                 f"  -> {npath.relative_to(DATA_DIR.parent)}"

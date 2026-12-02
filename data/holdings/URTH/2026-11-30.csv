@@ -1,0 +1,1216 @@
+holding_name,holding_ticker,weight_pct,sector,country,market_currency
+APPLE,AAPL,5.96,Information Technology,United States,USD
+NVIDIA,NVDA,4.03,Information Technology,United States,USD
+MICROSOFT,MSFT,3.97,Information Technology,United States,USD
+AMAZON.COM INC,AMZN,2.9,Consumer Discretionary,United States,USD
+ALPHABET CLASS A,GOOGL,2.0,Communication,United States,USD
+BROADCOM INC,AVGO,1.7,Information Technology,United States,USD
+META PLATFORMS CLASS A,META,1.61,Communication,United States,USD
+ALPHABET CLASS C,GOOG,1.58,Communication,United States,USD
+TESLA INC,TSLA,1.37,Consumer Discretionary,United States,USD
+ELI LILLY,LLY,1.29,Health Care,United States,USD
+JPMORGAN CHASE & CO,JPM,0.99,Financials,United States,USD
+BERKSHIRE HATHAWAY INC CLASS B,BRK B,0.93,Financials,United States,USD
+MICRON TECHNOLOGY,MU,0.9,Information Technology,United States,USD
+VISA CLASS A,V,0.84,Financials,United States,USD
+ADVANCED MICRO DEVICES,AMD,0.8,Information Technology,United States,USD
+EXXONMOBIL HOLDINGS CORP,XOM,0.77,Energy,United States,USD
+JOHNSON & JOHNSON,JNJ,0.75,Health Care,United States,USD
+WALMART,WMT,0.65,Consumer Staples,United States,USD
+MASTERCARD CLASS A,MA,0.62,Financials,United States,USD
+ASML HOLDING,ASML,0.59,Information Technology,Netherlands,EUR
+ABBVIE,ABBV,0.59,Health Care,United States,USD
+COSTCO WHOLESALE CORP,COST,0.55,Consumer Staples,United States,USD
+PROCTER & GAMBLE,PG,0.46,Consumer Staples,United States,USD
+CHEVRON,CVX,0.45,Energy,United States,USD
+CISCO SYSTEMS INC,CSCO,0.44,Information Technology,United States,USD
+COCA-COLA,KO,0.43,Consumer Staples,United States,USD
+PALANTIR TECHNOLOGIES CLASS A,PLTR,0.42,Information Technology,United States,USD
+HOME DEPOT,HD,0.41,Consumer Discretionary,United States,USD
+MERCK & CO,MRK,0.4,Health Care,United States,USD
+GE AEROSPACE,GE,0.4,Industrials,United States,USD
+ROCHE PS PAR AG,ROP,0.39,Health Care,Switzerland,CHF
+PALO ALTO NETWORKS,PANW,0.38,Information Technology,United States,USD
+UNITEDHEALTH GROUP,UNH,0.37,Health Care,United States,USD
+BANK OF AMERICA,BAC,0.36,Financials,United States,USD
+HSBC HOLDINGS PLC,HSBA,0.33,Financials,United Kingdom,GBP
+PHILIP MORRIS INTERNATIONAL,PM,0.33,Consumer Staples,United States,USD
+SHELL,SHEL,0.32,Energy,United Kingdom,GBP
+INTEL CORPORATION,INTC,0.32,Information Technology,United States,USD
+NOVARTIS AG,NOVN,0.31,Health Care,Switzerland,CHF
+ASTRAZENECA PLC,AZN,0.31,Health Care,United Kingdom,GBP
+RTX,RTX,0.31,Industrials,United States,USD
+CATERPILLAR INC,CAT,0.3,Industrials,United States,USD
+NESTLE SA,NESN,0.3,Consumer Staples,Switzerland,CHF
+APPLIED MATERIAL,AMAT,0.3,Information Technology,United States,USD
+ROYAL BANK OF CANADA,RY,0.3,Financials,Canada,CAD
+TEXAS INSTRUMENT,TXN,0.3,Information Technology,United States,USD
+NETFLIX,NFLX,0.3,Communication,United States,USD
+THERMO FISHER SCIENTIFIC,TMO,0.29,Health Care,United States,USD
+AMGEN INC,AMGN,0.29,Health Care,United States,USD
+WELLS FARGO,WFC,0.29,Financials,United States,USD
+LAM RESEARCH,LRCX,0.28,Information Technology,United States,USD
+LINDE PLC,LIN,0.28,Materials,United States,USD
+GOLDMAN SACHS GROUP,GS,0.28,Financials,United States,USD
+CROWDSTRIKE HOLDINGS CLASS A,CRWD,0.27,Information Technology,United States,USD
+INTERNATIONAL BUSINESS MACHINES CO,IBM,0.26,Information Technology,United States,USD
+WALT DISNEY,DIS,0.26,Communication,United States,USD
+MITSUBISHI UFJ FINANCIAL GROUP,8306,0.25,Financials,Japan,JPY
+GILEAD SCIENCES,GILD,0.25,Health Care,United States,USD
+GE VERNOVA,GEV,0.24,Industrials,United States,USD
+MORGAN STANLEY,MS,0.23,Financials,United States,USD
+TOYOTA MOTOR,7203,0.23,Consumer Discretionary,Japan,JPY
+ORACLE,ORCL,0.23,Information Technology,United States,USD
+SAP,SAP,0.23,Information Technology,Germany,EUR
+SIEMENS N AG,SIE,0.23,Industrials,Germany,EUR
+MCDONALDS CORP,MCD,0.23,Consumer Discretionary,United States,USD
+VERIZON COMMUNICATIONS INC,VZ,0.23,Communication,United States,USD
+AMPHENOL CORP CLASS A,APH,0.22,Information Technology,United States,USD
+ARISTA NETWORKS,ANET,0.22,Information Technology,United States,USD
+CITIGROUP,C,0.22,Financials,United States,USD
+PEPSICO,PEP,0.22,Consumer Staples,United States,USD
+ALLIANZ,ALV,0.22,Financials,Germany,EUR
+TORONTO DOMINION,TD,0.22,Financials,Canada,CAD
+KLA,KLAC,0.22,Information Technology,United States,USD
+BHP GROUP LTD,BHP,0.22,Materials,Australia,AUD
+COMMONWEALTH BANK OF AUSTRALIA,CBA,0.22,Financials,Australia,AUD
+ABBOTT LABORATORIES,ABT,0.21,Health Care,United States,USD
+QUALCOMM,QCOM,0.21,Information Technology,United States,USD
+WELLTOWER,WELL,0.2,Real Estate,United States,USD
+UNION PACIFIC,UNP,0.2,Industrials,United States,USD
+NEXTERA ENERGY,NEE,0.2,Utilities,United States,USD
+BLACKROCK,BLK,0.2,Financials,United States,USD
+ANALOG DEVICES,ADI,0.2,Information Technology,United States,USD
+CONOCOPHILLIPS,COP,0.19,Energy,United States,USD
+AMERICAN EXPRESS,AXP,0.19,Financials,United States,USD
+TOTALENERGIES,TTE,0.19,Energy,France,EUR
+SHOPIFY SUBORDINATE VOTING CLASS A,SHOP,0.19,Information Technology,Canada,CAD
+SONY GROUP,6758,0.19,Consumer Discretionary,Japan,JPY
+BANCO SANTANDER,SAN,0.19,Financials,Spain,EUR
+PFIZER,PFE,0.19,Health Care,United States,USD
+IBERDROLA,IBE,0.18,Utilities,Spain,EUR
+AT&T,T,0.18,Communication,United States,USD
+DEERE,DE,0.18,Industrials,United States,USD
+CHARLES SCHWAB,SCHW,0.18,Financials,United States,USD
+SALESFORCE,CRM,0.18,Information Technology,United States,USD
+TJX,TJX,0.18,Consumer Discretionary,United States,USD
+HITACHI,6501,0.17,Industrials,Japan,JPY
+INTUITIVE SURGICAL,ISRG,0.17,Health Care,United States,USD
+DANAHER,DHR,0.17,Health Care,United States,USD
+ROLLS-ROYCE HOLDINGS PLC,RR.,0.17,Industrials,United Kingdom,GBP
+RECRUIT HOLDINGS,6098,0.16,Industrials,Japan,JPY
+ACCENTURE PLC CLASS A,ACN,0.16,Information Technology,United States,USD
+UBS GROUP AG,UBSG,0.16,Financials,Switzerland,CHF
+UNILEVER PLC,ULVR,0.16,Consumer Staples,United Kingdom,GBP
+SUMITOMO MITSUI FINANCIAL GROUP,8316,0.16,Financials,Japan,JPY
+S&P GLOBAL,SPGI,0.16,Financials,United States,USD
+BANCO BILBAO VIZCAYA ARGENTARIA,BBVA,0.15,Financials,Spain,EUR
+PROGRESSIVE,PGR,0.15,Financials,United States,USD
+SCHNEIDER ELECTRIC,SU,0.15,Industrials,France,EUR
+CHUBB,CB,0.15,Financials,United States,USD
+LAIR LIQUIDE SOCIETE ANONYME POUR,AI,0.15,Materials,France,EUR
+LOWES COMPANIES INC,LOW,0.15,Consumer Discretionary,United States,USD
+VERTEX PHARMACEUTICALS,VRTX,0.15,Health Care,United States,USD
+NOVO NORDISK CLASS B,NOVO B,0.15,Health Care,Denmark,DKK
+ADVANTEST,6857,0.15,Information Technology,Japan,JPY
+EATON PLC,ETN,0.15,Industrials,United States,USD
+BOEING,BA,0.15,Industrials,United States,USD
+BRISTOL MYERS SQUIBB,BMY,0.15,Health Care,United States,USD
+UNICREDIT,UCG,0.15,Financials,Italy,EUR
+ALTRIA GROUP,MO,0.15,Consumer Staples,United States,USD
+LOCKHEED MARTIN,LMT,0.15,Industrials,United States,USD
+MCKESSON CORP,MCK,0.14,Health Care,United States,USD
+AUTOMATIC DATA PROCESSING,ADP,0.14,Industrials,United States,USD
+ABB LTD,ABBN,0.14,Industrials,Switzerland,CHF
+AIRBUS GROUP,AIR,0.14,Industrials,France,EUR
+SEAGATE TECHNOLOGY HOLDINGS PLC,STX,0.14,Information Technology,United States,USD
+STARBUCKS CORP,SBUX,0.14,Consumer Discretionary,United States,USD
+MARVELL TECHNOLOGY,MRVL,0.14,Information Technology,United States,USD
+TOKYO ELECTRON,8035,0.14,Information Technology,Japan,JPY
+WESTERN DIGITAL CORP,WDC,0.14,Information Technology,United States,USD
+MEDTRONIC PLC,MDT,0.14,Health Care,United States,USD
+BRITISH AMERICAN TOBACCO,BATS,0.14,Consumer Staples,United Kingdom,GBP
+PROLOGIS REIT,PLD,0.14,Real Estate,United States,USD
+UBER TECHNOLOGIES,UBER,0.13,Industrials,United States,USD
+PARKER-HANNIFIN,PH,0.13,Industrials,United States,USD
+LOREAL SA,OR,0.13,Consumer Staples,France,EUR
+CME GROUP CLASS A,CME,0.13,Financials,United States,USD
+MIZUHO FINANCIAL GROUP,8411,0.13,Financials,Japan,JPY
+ZURICH INSURANCE GROUP AG,ZURN,0.13,Financials,Switzerland,CHF
+SAFRAN SA,SAF,0.13,Industrials,France,EUR
+SANOFI SA,SAN,0.13,Health Care,France,EUR
+BP PLC,BP.,0.13,Energy,United Kingdom,GBP
+BOOKING HOLDINGS,BKNG,0.13,Consumer Discretionary,United States,USD
+STRYKER,SYK,0.13,Health Care,United States,USD
+NEWMONT,NEM,0.13,Materials,United States,USD
+COMPAGNIE FINANCIERE RICHEMONT SA,CFR,0.13,Consumer Discretionary,Switzerland,CHF
+BANK OF MONTREAL,BMO,0.12,Financials,Canada,CAD
+CAPITAL ONE FINANCIAL CORP,COF,0.12,Financials,United States,USD
+SANDISK,SNDK,0.12,Information Technology,United States,USD
+SOUTHERN,SO,0.12,Utilities,United States,USD
+LVMH,MC,0.12,Consumer Discretionary,France,EUR
+DBS GROUP HOLDINGS LTD,D05,0.12,Financials,Singapore,SGD
+CVS HEALTH,CVS,0.12,Health Care,United States,USD
+MARATHON PETROLEUM,MPC,0.12,Energy,United States,USD
+ENBRIDGE,ENB,0.12,Energy,Canada,CAD
+BANK OF NOVA SCOTIA,BNS,0.12,Financials,Canada,CAD
+CLOUDFLARE CLASS A,NET,0.12,Information Technology,United States,USD
+MARSH,MRSH,0.12,Financials,United States,USD
+SIEMENS ENERGY N AG,ENR,0.12,Industrials,Germany,EUR
+BANK OF NEW YORK MELLON CORP,BNY,0.12,Financials,United States,USD
+GLAXOSMITHKLINE,GSK,0.12,Health Care,United Kingdom,GBP
+VALERO ENERGY CORP,VLO,0.12,Energy,United States,USD
+ANTHROPIC CLASS A,ANT,0.12,Information Technology,United States,USD
+DUKE ENERGY CORP,DUK,0.12,Utilities,United States,USD
+TOKIO MARINE HOLDINGS,8766,0.12,Financials,Japan,JPY
+MITSUBISHI,8058,0.12,Industrials,Japan,JPY
+DEUTSCHE TELEKOM N AG,DTE,0.12,Communication,Germany,EUR
+REGENERON PHARMACEUTICALS,REGN,0.12,Health Care,United States,USD
+INTERCONTINENTAL EXCHANGE INC,ICE,0.12,Financials,United States,USD
+3M,MMM,0.12,Industrials,United States,USD
+DELL TECHNOLOGIES INC CLASS C,DELL,0.11,Information Technology,United States,USD
+WASTE MANAGEMENT INC,WM,0.11,Industrials,United States,USD
+AIA GROUP,1299,0.11,Financials,Hong Kong,HKD
+PHILLIPS 66,PSX,0.11,Energy,United States,USD
+BNP PARIBAS SA,BNP,0.11,Financials,France,EUR
+CANADIAN NATURAL RESOURCES LTD,CNQ,0.11,Energy,Canada,CAD
+FAST RETAILING,9983,0.11,Consumer Discretionary,Japan,JPY
+SPACE EXPLORATION TECHNOLOGIES COR,SPCX,0.11,Communication,United States,USD
+EQUINIX REIT,EQIX,0.11,Real Estate,United States,USD
+CANADIAN IMPERIAL BANK OF COMMERCE,CM,0.11,Financials,Canada,CAD
+CSX,CSX,0.11,Industrials,United States,USD
+SNOWFLAKE,SNOW,0.11,Information Technology,United States,USD
+SERVICENOW,NOW,0.11,Information Technology,United States,USD
+APPLOVIN CLASS A,APP,0.11,Communication,United States,USD
+COMCAST CLASS A,CMCSA,0.11,Communication,United States,USD
+MARRIOTT INTERNATIONAL CLASS A,MAR,0.11,Consumer Discretionary,United States,USD
+EMERSON ELECTRIC,EMR,0.11,Industrials,United States,USD
+US BANCORP,USB,0.1,Financials,United States,USD
+SPOTIFY TECHNOLOGY,SPOT,0.1,Communication,Sweden,USD
+TRANE TECHNOLOGIES PLC,TT,0.1,Industrials,United States,USD
+FORTINET,FTNT,0.1,Information Technology,United States,USD
+BLACKSTONE,BX,0.1,Financials,United States,USD
+MOTOROLA SOLUTIONS,MSI,0.1,Information Technology,United States,USD
+ADOBE INC,ADBE,0.1,Information Technology,United States,USD
+KEYENCE,6861,0.1,Information Technology,Japan,JPY
+QUANTA SERVICES INC,PWR,0.1,Industrials,United States,USD
+PNC FINANCIAL SERVICES GROUP,PNC,0.1,Financials,United States,USD
+HOWMET AEROSPACE,HWM,0.1,Industrials,United States,USD
+ING GROEP,INGA,0.1,Financials,Netherlands,EUR
+AMERICAN TOWER REIT,AMT,0.1,Real Estate,United States,USD
+AGNICO EAGLE MINES,AEM,0.1,Materials,Canada,CAD
+MONDELEZ INTERNATIONAL CLASS A,MDLZ,0.1,Consumer Staples,United States,USD
+CORNING,GLW,0.1,Information Technology,United States,USD
+INTESA SANPAOLO,ISP,0.1,Financials,Italy,EUR
+ELEVANCE HEALTH,ELV,0.1,Health Care,United States,USD
+JOHNSON CONTROLS INTERNATIONAL PLC,JCI,0.1,Industrials,United States,USD
+BROOKFIELD CLASS A,BN,0.1,Financials,Canada,CAD
+TRAVELERS COMPANIES,TRV,0.1,Financials,United States,USD
+CADENCE DESIGN SYSTEMS,CDNS,0.1,Information Technology,United States,USD
+HILTON WORLDWIDE HOLDINGS,HLT,0.1,Consumer Discretionary,United States,USD
+UNITED PARCEL SERVICE INC CLASS B,UPS,0.1,Industrials,United States,USD
+T MOBILE US INC,TMUS,0.1,Communication,United States,USD
+MODERNA,MRNA,0.1,Health Care,United States,USD
+CANADIAN PACIFIC KANSAS CITY,CP,0.1,Industrials,Canada,CAD
+GENERAL DYNAMICS CORP,GD,0.1,Industrials,United States,USD
+ITOCHU,8001,0.09,Industrials,Japan,JPY
+WILLIAMS,WMB,0.09,Energy,United States,USD
+SHERWIN WILLIAMS,SHW,0.09,Materials,United States,USD
+ROYAL CARIBBEAN GROUP,RCL,0.09,Consumer Discretionary,United States,USD
+ENEL,ENEL,0.09,Utilities,Italy,EUR
+RIO TINTO,RIO,0.09,Materials,United Kingdom,GBP
+WESTPAC BANKING CORPORATION,WBC,0.09,Financials,Australia,AUD
+EOG RESOURCES,EOG,0.09,Energy,United States,USD
+MUENCHENER RUECKVERSICHERUNGS-GESE,MUV2,0.09,Financials,Germany,EUR
+NATIONAL GRID PLC,NG.,0.09,Utilities,United Kingdom,GBP
+OREILLY AUTOMOTIVE INC,ORLY,0.09,Consumer Discretionary,United States,USD
+ECOLAB,ECL,0.09,Materials,United States,USD
+SUNCOR ENERGY,SU,0.09,Energy,Canada,CAD
+ILLINOIS TOOL INC,ITW,0.09,Industrials,United States,USD
+AXA SA,CS,0.09,Financials,France,EUR
+ANZ GROUP HOLDINGS,ANZ,0.09,Financials,Australia,AUD
+CINTAS,CTAS,0.09,Industrials,United States,USD
+SYNOPSYS,SNPS,0.09,Information Technology,United States,USD
+TARGET CORP,TGT,0.09,Consumer Staples,United States,USD
+NORTHROP GRUMMAN CORP,NOC,0.09,Industrials,United States,USD
+SIMON PROPERTY GROUP REIT INC,SPG,0.09,Real Estate,United States,USD
+AIRBNB CLASS A,ABNB,0.09,Consumer Discretionary,United States,USD
+COLGATE-PALMOLIVE,CL,0.09,Consumer Staples,United States,USD
+NATIONAL AUSTRALIA BANK,NAB,0.09,Financials,Australia,AUD
+INTUIT,INTU,0.09,Information Technology,United States,USD
+ARTHUR J GALLAGHER,AJG,0.09,Financials,United States,USD
+SLB,SLB,0.09,Energy,United States,USD
+CONSTELLATION ENERGY CORP,CEG,0.08,Utilities,United States,USD
+BAE SYSTEMS PLC,BA.,0.08,Industrials,United Kingdom,GBP
+NORFOLK SOUTHERN CORP,NSC,0.08,Industrials,United States,USD
+MOODYS CORP,MCO,0.08,Financials,United States,USD
+SOFTBANK GROUP CORP,9984,0.08,Communication,Japan,JPY
+FREEPORT MCMORAN INC,FCX,0.08,Materials,United States,USD
+HONEYWELL INTERNATIONAL INC,HON,0.08,Industrials,United States,USD
+TAKEDA PHARMACEUTICAL,4502,0.08,Health Care,Japan,JPY
+HCA HEALTHCARE,HCA,0.08,Health Care,United States,USD
+CIGNA,CI,0.08,Health Care,United States,USD
+BARCLAYS PLC,BARC,0.08,Financials,United Kingdom,GBP
+MITSUI LTD,8031,0.08,Industrials,Japan,JPY
+INVESTOR CLASS B,INVE B,0.08,Financials,Sweden,SEK
+GENERAL MOTORS,GM,0.08,Consumer Discretionary,United States,USD
+MANULIFE FINANCIAL,MFC,0.08,Financials,Canada,CAD
+RELX PLC,REL,0.08,Industrials,United Kingdom,GBP
+LLOYDS BANKING GROUP PLC,LLOY,0.08,Financials,United Kingdom,GBP
+KIOXIA HOLDINGS,285A,0.08,Information Technology,Japan,JPY
+FEDEX CORP,FDX,0.08,Industrials,United States,USD
+AON PLC CLASS A,AON,0.08,Financials,United States,USD
+MERCADOLIBRE,MELI,0.08,Consumer Discretionary,United States,USD
+ANHEUSER-BUSCH INBEV SA,ABI,0.08,Consumer Staples,Belgium,EUR
+AMERICAN ELECTRIC POWER INC,AEP,0.08,Utilities,United States,USD
+ALLSTATE CORP,ALL,0.08,Financials,United States,USD
+INDUSTRIA DE DISENO TEXTIL SA,ITX,0.08,Consumer Discretionary,Spain,EUR
+ROSS STORES,ROST,0.08,Consumer Discretionary,United States,USD
+VERTIV HOLDINGS CLASS A,VRT,0.08,Industrials,United States,USD
+UNITED RENTALS,URI,0.08,Industrials,United States,USD
+AIR PRODUCTS AND CHEMICALS,APD,0.08,Materials,United States,USD
+TC ENERGY,TRP,0.08,Energy,Canada,CAD
+CSL,CSL,0.08,Health Care,Australia,AUD
+TRANSDIGM GROUP,TDG,0.08,Industrials,United States,USD
+BOSTON SCIENTIFIC,BSX,0.08,Health Care,United States,USD
+OVERSEA-CHINESE BANKING,O39,0.08,Financials,Singapore,SGD
+CANADIAN NATIONAL RAILWAY,CNR,0.08,Industrials,Canada,CAD
+KIMBERLY CLARK,KMB,0.08,Consumer Staples,United States,USD
+CARDINAL HEALTH,CAH,0.07,Health Care,United States,USD
+NXP SEMICONDUCTORS NV,NXPI,0.07,Information Technology,United States,USD
+CENCORA,COR,0.07,Health Care,United States,USD
+CRH PUBLIC LIMITED PLC,CRH,0.07,Materials,United States,USD
+CHENIERE ENERGY,LNG,0.07,Energy,United States,USD
+INFINEON TECHNOLOGIES AG,IFX,0.07,Information Technology,Germany,EUR
+WW GRAINGER INC,GWW,0.07,Industrials,United States,USD
+DEUTSCHE BOERSE AG,DB1,0.07,Financials,Germany,EUR
+TE CONNECTIVITY PLC,TEL,0.07,Information Technology,United States,USD
+LONDON STOCK EXCHANGE GROUP PLC,LSEG,0.07,Financials,United Kingdom,GBP
+MONOLITHIC POWER SYSTEMS,MPWR,0.07,Information Technology,United States,USD
+KINDER MORGAN,KMI,0.07,Energy,United States,USD
+BECTON DICKINSON,BDX,0.07,Health Care,United States,USD
+DOORDASH CLASS A,DASH,0.07,Consumer Discretionary,United States,USD
+EDWARDS LIFESCIENCES,EW,0.07,Health Care,United States,USD
+SHIN ETSU CHEMICAL,4063,0.07,Materials,Japan,JPY
+TARGA RESOURCES,TRGP,0.07,Energy,United States,USD
+DIGITAL REALTY TRUST REIT,DLR,0.07,Real Estate,United States,USD
+VINCI SA,DG,0.07,Industrials,France,EUR
+BARRICK MINING,ABX,0.07,Materials,Canada,CAD
+DOMINION ENERGY,D,0.07,Utilities,United States,USD
+FASTENAL,FAST,0.07,Industrials,United States,USD
+MONSTER BEVERAGE,MNST,0.07,Consumer Staples,United States,USD
+ARGENX,ARGX,0.07,Health Care,Belgium,EUR
+NATWEST GROUP PLC,NWG,0.07,Financials,United Kingdom,GBP
+COMPASS GROUP PLC,CPG,0.07,Consumer Discretionary,United Kingdom,USD
+KKR AND CO INC,KKR,0.07,Financials,United States,USD
+TRUIST FINANCIAL,TFC,0.07,Financials,United States,USD
+CUMMINS INC,CMI,0.07,Industrials,United States,USD
+HEWLETT PACKARD ENTERPRISE,HPE,0.07,Information Technology,United States,USD
+MITSUBISHI ELECTRIC,6503,0.07,Industrials,Japan,JPY
+AFLAC,AFL,0.07,Financials,United States,USD
+NINTENDO,7974,0.07,Communication,Japan,JPY
+WESFARMERS,WES,0.07,Consumer Discretionary,Australia,AUD
+WHEATON PRECIOUS METALS,WPM,0.07,Materials,Canada,CAD
+DHL AG,DHL,0.07,Industrials,Germany,EUR
+NUCOR,NUE,0.07,Materials,United States,USD
+GLENCORE PLC,GLEN,0.07,Materials,United Kingdom,GBP
+LONZA GROUP AG,LONN,0.07,Health Care,Switzerland,CHF
+MITSUBISHI HEAVY INDUSTRIES,7011,0.07,Industrials,Japan,JPY
+MACQUARIE GROUP LTD DEF,MQG,0.07,Financials,Australia,AUD
+DEUTSCHE BANK AG,DBK,0.07,Financials,Germany,EUR
+PACCAR INC,PCAR,0.07,Industrials,United States,USD
+IDEXX LABORATORIES,IDXX,0.06,Health Care,United States,USD
+METLIFE,MET,0.06,Financials,United States,USD
+PUBLIC STORAGE REIT,PSA,0.06,Real Estate,United States,USD
+REALTY INCOME REIT,O,0.06,Real Estate,United States,USD
+BAYER AG,BAYN,0.06,Health Care,Germany,EUR
+ONEOK,OKE,0.06,Energy,United States,USD
+MURATA MANUFACTURING,6981,0.06,Information Technology,Japan,JPY
+NATIONAL BANK OF CANADA,NA,0.06,Financials,Canada,CAD
+AMETEK,AME,0.06,Industrials,United States,USD
+HOYA,7741,0.06,Health Care,Japan,JPY
+ESSILORLUXOTTICA SA,EL,0.06,Health Care,France,EUR
+DATADOG INC CLASS A,DDOG,0.06,Information Technology,United States,USD
+AUTOZONE,AZO,0.06,Consumer Discretionary,United States,USD
+DIAGEO PLC,DGE,0.06,Consumer Staples,United Kingdom,GBP
+NORDEA BANK,NDA FI,0.06,Financials,Finland,EUR
+ROBINHOOD MARKETS CLASS A,HOOD,0.06,Financials,United States,USD
+BLOOM ENERGY CLASS A,BE,0.06,Industrials,United States,USD
+HONEYWELL AEROSPACE INC,HONA,0.06,Industrials,United States,USD
+APOLLO GLOBAL MANAGEMENT,APO,0.06,Financials,United States,USD
+SEMPRA,SRE,0.06,Utilities,United States,USD
+PAYPAL HOLDINGS,PYPL,0.06,Financials,United States,USD
+NASDAQ INC,NDAQ,0.06,Financials,United States,USD
+AGILENT TECHNOLOGIES,A,0.06,Health Care,United States,USD
+KDDI,9433,0.06,Communication,Japan,JPY
+AUTODESK,ADSK,0.06,Information Technology,United States,USD
+XCEL ENERGY INC,XEL,0.06,Utilities,United States,USD
+FERGUSON ENTERPRISES,FERG,0.06,Industrials,United States,USD
+WESTINGHOUSE AIR BRAKE TECHNOLOGIE,WAB,0.06,Industrials,United States,USD
+LUMENTUM HOLDINGS,LITE,0.06,Information Technology,United States,USD
+L3HARRIS TECHNOLOGIES,LHX,0.06,Industrials,United States,USD
+ROPER TECHNOLOGIES,ROP,0.06,Information Technology,United States,USD
+BASF N,BAS,0.06,Materials,Germany,EUR
+HUMANA,HUM,0.06,Health Care,United States,USD
+KEYSIGHT TECHNOLOGIES,KEYS,0.06,Information Technology,United States,USD
+ENGIE SA,ENGI,0.06,Utilities,France,EUR
+ENTERGY CORP,ETR,0.06,Utilities,United States,USD
+ENI,ENI,0.06,Energy,Italy,EUR
+CHIPOTLE MEXICAN GRILL,CMG,0.06,Consumer Discretionary,United States,USD
+FRANCO NEVADA,FNV,0.06,Materials,Canada,CAD
+VOLVO CLASS B,VOLV B,0.06,Industrials,Sweden,SEK
+FERRARI,RACE,0.06,Consumer Discretionary,Italy,EUR
+FORD MOTOR CO,F,0.06,Consumer Discretionary,United States,USD
+DEVON ENERGY,DVN,0.06,Energy,United States,USD
+REPUBLIC SERVICES,RSG,0.06,Industrials,United States,USD
+RECKITT BENCKISER GROUP PLC,RKT,0.05,Consumer Staples,United Kingdom,GBP
+BAKER HUGHES CLASS A,BKR,0.05,Energy,United States,USD
+HERMES INTERNATIONAL,RMS,0.05,Consumer Discretionary,France,EUR
+VIVMARK RESIDENTIAL,VMRK,0.05,Real Estate,United States,USD
+TEVA PHARMACEUTICAL INDUSTRIES,TEVA,0.05,Health Care,Israel,USD
+EXELON CORP,EXC,0.05,Utilities,United States,USD
+WASTE CONNECTIONS,WCN,0.05,Industrials,United States,USD
+GARMIN,GRMN,0.05,Consumer Discretionary,United States,USD
+FIFTH THIRD BANCORP,FITB,0.05,Financials,United States,USD
+DANONE SA,BN,0.05,Consumer Staples,France,EUR
+ATLAS COPCO CLASS A,ATCO A,0.05,Industrials,Sweden,SEK
+WATERS CORP,WAT,0.05,Health Care,United States,USD
+HOLCIM LTD AG,HOLN,0.05,Materials,Switzerland,CHF
+CARVANA CLASS A,CVNA,0.05,Consumer Discretionary,United States,USD
+E.ON N,EOAN,0.05,Utilities,Germany,EUR
+VYLOR,VYLR,0.05,Consumer Staples,United States,USD
+SOCIETE GENERALE SA,GLE,0.05,Financials,France,EUR
+CAIXABANK SA,CABK,0.05,Financials,Spain,EUR
+STATE STREET,STT,0.05,Financials,United States,USD
+AMERIPRISE FINANCE INC,AMP,0.05,Financials,United States,USD
+MSCI,MSCI,0.05,Financials,United States,USD
+PANASONIC HOLDINGS,6752,0.05,Consumer Discretionary,Japan,JPY
+COHERENT,COHR,0.05,Information Technology,United States,USD
+CONSTELLATION SOFTWARE,CSU,0.05,Information Technology,Canada,CAD
+SWISS RE AG,SREN,0.05,Financials,Switzerland,CHF
+ANGLO AMERICAN PLC,AAL,0.05,Materials,United Kingdom,GBP
+YUM BRANDS,YUM,0.05,Consumer Discretionary,United States,USD
+TESCO PLC,TSCO,0.05,Consumer Staples,United Kingdom,GBP
+KEURIG DR PEPPER INC,KDP,0.05,Consumer Staples,United States,USD
+CONSOLIDATED EDISON,ED,0.05,Utilities,United States,USD
+ROCKWELL AUTOMATION,ROK,0.05,Industrials,United States,USD
+STANDARD CHARTERED PLC,STAN,0.05,Financials,United Kingdom,GBP
+SUMITOMO,8053,0.05,Industrials,Japan,JPY
+AMERICAN INTERNATIONAL GROUP,AIG,0.05,Financials,United States,USD
+NIKE CLASS B,NKE,0.05,Consumer Discretionary,United States,USD
+HONDA MOTOR,7267,0.05,Consumer Discretionary,Japan,JPY
+JAPAN TOBACCO,2914,0.05,Consumer Staples,Japan,JPY
+GIVAUDAN SA,GIVN,0.05,Materials,Switzerland,CHF
+VISTRA,VST,0.05,Utilities,United States,USD
+NATERA,NTRA,0.05,Health Care,United States,USD
+IQVIA HOLDINGS INC,IQV,0.05,Health Care,United States,USD
+PRUDENTIAL FINANCIAL INC,PRU,0.05,Financials,United States,USD
+DOLLARAMA,DOL,0.05,Consumer Discretionary,Canada,CAD
+SOFTBANK,9434,0.05,Communication,Japan,JPY
+VENTAS REIT,VTR,0.05,Real Estate,United States,USD
+CBRE GROUP CLASS A,CBRE,0.05,Real Estate,United States,USD
+EBAY,EBAY,0.05,Consumer Discretionary,United States,USD
+MS&AD INSURANCE GROUP HOLDINGS,8725,0.05,Financials,Japan,JPY
+DAIICHI LIFE GROUP,8750,0.05,Financials,Japan,JPY
+CARRIER GLOBAL,CARR,0.05,Industrials,United States,USD
+MARUBENI,8002,0.05,Industrials,Japan,JPY
+ALIMENTATION COUCHE TARD INC,ATD,0.05,Consumer Staples,Canada,CAD
+RWE AG,RWE,0.05,Utilities,Germany,EUR
+PROSUS NV CLASS N,PRX,0.05,Consumer Discretionary,Netherlands,EUR
+HALEON PLC,HLN,0.05,Health Care,United Kingdom,GBP
+DSV,DSV,0.05,Industrials,Denmark,DKK
+COMFORT SYSTEMS USA,FIX,0.05,Industrials,United States,USD
+OCCIDENTAL PETROLEUM CORP,OXY,0.05,Energy,United States,USD
+SSE PLC,SSE,0.05,Utilities,United Kingdom,GBP
+GALDERMA GROUP N AG,GALD,0.05,Health Care,Switzerland,CHF
+UCB SA,UCB,0.05,Health Care,Belgium,EUR
+D R HORTON,DHI,0.05,Consumer Discretionary,United States,USD
+RHEINMETALL AG,RHM,0.05,Industrials,Germany,EUR
+SANDOZ GROUP AG,SDZ,0.05,Health Care,Switzerland,CHF
+NOKIA,NOKIA,0.05,Information Technology,Finland,EUR
+BLOCK CLASS A,XYZ,0.05,Financials,United States,USD
+WOODSIDE ENERGY GROUP LTD,WDS,0.05,Energy,Australia,AUD
+SUN LIFE FINANCIAL INC,SLF,0.05,Financials,Canada,CAD
+SYSCO,SYY,0.04,Consumer Staples,United States,USD
+TAKE TWO INTERACTIVE SOFTWARE,TTWO,0.04,Communication,United States,USD
+CIENA,CIEN,0.04,Information Technology,United States,USD
+GE HEALTHCARE TECHNOLOGIES,GEHC,0.04,Health Care,United States,USD
+VEEVA SYSTEMS CLASS A,VEEV,0.04,Health Care,United States,USD
+WEC ENERGY GROUP,WEC,0.04,Utilities,United States,USD
+FUJITSU,6702,0.04,Information Technology,Japan,JPY
+ASSA ABLOY B,ASSA B,0.04,Industrials,Sweden,SEK
+NEC,6701,0.04,Information Technology,Japan,JPY
+BIOGEN,BIIB,0.04,Health Care,United States,USD
+HARTFORD INSURANCE GROUP,HIG,0.04,Financials,United States,USD
+VULCAN MATERIALS,VMC,0.04,Materials,United States,USD
+ARCH CAPITAL GROUP,ACGL,0.04,Financials,United States,USD
+ORIX,8591,0.04,Financials,Japan,JPY
+ALCON AG,ALC,0.04,Health Care,Switzerland,CHF
+SOMPO HOLDINGS,8630,0.04,Financials,Japan,JPY
+ERSTE GROUP BANK AG,EBS,0.04,Financials,Austria,EUR
+PUBLIC SERVICE ENTERPRISE GROUP,PEG,0.04,Utilities,United States,USD
+WORKDAY CLASS A,WDAY,0.04,Information Technology,United States,USD
+KROGER,KR,0.04,Consumer Staples,United States,USD
+OKTA CLASS A,OKTA,0.04,Information Technology,United States,USD
+GOODMAN GROUP UNITS,GMG,0.04,Real Estate,Australia,AUD
+TERADYNE,TER,0.04,Information Technology,United States,USD
+CROWN CASTLE,CCI,0.04,Real Estate,United States,USD
+EXPERIAN PLC,EXPN,0.04,Industrials,United Kingdom,GBP
+PAYCHEX,PAYX,0.04,Industrials,United States,USD
+CBOE GLOBAL MARKETS,CBOE,0.04,Financials,United States,USD
+INSMED,INSM,0.04,Health Care,United States,USD
+CARNIVAL CORP LTD,CCL,0.04,Consumer Discretionary,United States,USD
+CENOVUS ENERGY,CVE,0.04,Energy,Canada,CAD
+METTLER TOLEDO,MTD,0.04,Health Care,United States,USD
+DIAMONDBACK ENERGY,FANG,0.04,Energy,United States,USD
+DAIKIN INDUSTRIES LTD,6367,0.04,Industrials,Japan,JPY
+FAIRFAX FINANCIAL HOLDINGS SUB VOT,FFH,0.04,Financials,Canada,CAD
+SIKA AG,SIKA,0.04,Materials,Switzerland,CHF
+POWER CORPORATION OF CANADA,POW,0.04,Financials,Canada,CAD
+RIO TINTO,RIO,0.04,Materials,Australia,AUD
+JAPAN POST BANK LTD,7182,0.04,Financials,Japan,JPY
+IMPERIAL BRANDS PLC,IMB,0.04,Consumer Staples,United Kingdom,GBP
+RESMED,RMD,0.04,Health Care,United States,USD
+REPSOL,REP,0.04,Energy,Spain,EUR
+ASSICURAZIONI GENERALI,G,0.04,Financials,Italy,EUR
+GENMAB,GMAB,0.04,Health Care,Denmark,DKK
+COMPAGNIE DE SAINT GOBAIN SA,SGO,0.04,Industrials,France,EUR
+ZOETIS INC CLASS A,ZTS,0.04,Health Care,United States,USD
+LEGRAND SA,LR,0.04,Industrials,France,EUR
+SANDVIK,SAND,0.04,Industrials,Sweden,SEK
+INGERSOLL RAND,IR,0.04,Industrials,United States,USD
+KONINKLIJKE AHOLD DELHAIZE,AD,0.04,Consumer Staples,Netherlands,EUR
+NTT,9432,0.04,Communication,Japan,JPY
+3I GROUP FUND PLC,III,0.04,Financials,United Kingdom,GBP
+ROBLOX CLASS A,RBLX,0.04,Communication,United States,USD
+INTERACTIVE BROKERS GROUP INC CLAS,IBKR,0.04,Financials,United States,USD
+WILLIS TOWERS WATSON,WTW,0.04,Financials,United States,USD
+INTACT FINANCIAL CORP,IFC,0.04,Financials,Canada,CAD
+NETAPP INC,NTAP,0.04,Information Technology,United States,USD
+OLD DOMINION FREIGHT LINE,ODFL,0.04,Industrials,United States,USD
+MICROCHIP TECHNOLOGY INC,MCHP,0.04,Information Technology,United States,USD
+UNITED OVERSEAS BANK,U11,0.04,Financials,Singapore,SGD
+EVERPURE INC CLASS A,P,0.04,Information Technology,United States,USD
+OTSUKA HOLDINGS,4578,0.04,Health Care,Japan,JPY
+EXTRA SPACE STORAGE REIT,EXR,0.04,Real Estate,United States,USD
+WOOLWORTHS GROUP,WOW,0.04,Consumer Staples,Australia,AUD
+CENTENE CORP,CNC,0.04,Health Care,United States,USD
+ASTELLAS PHARMA,4503,0.04,Health Care,Japan,JPY
+MARTIN MARIETTA MATERIALS,MLM,0.04,Materials,United States,USD
+SWEDBANK,SWED A,0.04,Financials,Sweden,SEK
+DANSKE BANK,DANSKE,0.04,Financials,Denmark,DKK
+HONG KONG EXCHANGES AND CLEARING,388,0.04,Financials,Hong Kong,HKD
+PRYSMIAN,PRY,0.04,Industrials,Italy,EUR
+ARCHER DANIELS MIDLAND,ADM,0.04,Consumer Staples,United States,USD
+SUNBELT RENTALS HOLDINGS INC,SUNB,0.04,Industrials,United States,USD
+DEXCOM INC,DXCM,0.04,Health Care,United States,USD
+NUTRIEN LTD,NTR,0.04,Materials,Canada,CAD
+ASM INTERNATIONAL NV,ASM,0.04,Information Technology,Netherlands,EUR
+EQT,EQT,0.04,Energy,United States,USD
+CHUGAI PHARMACEUTICAL LTD,4519,0.04,Health Care,Japan,JPY
+PRUDENTIAL PLC,PRU,0.04,Financials,United Kingdom,GBP
+PG&E CORP,PCG,0.04,Utilities,United States,USD
+AMEREN,AEE,0.04,Utilities,United States,USD
+TRANSURBAN GROUP STAPLED UNITS,TCL,0.04,Industrials,Australia,AUD
+ILLUMINA,ILMN,0.04,Health Care,United States,USD
+DAIICHI SANKYO LTD,4568,0.04,Health Care,Japan,JPY
+KOMATSU,6301,0.04,Industrials,Japan,JPY
+IRON MOUNTAIN INC,IRM,0.04,Real Estate,United States,USD
+NORTHERN TRUST,NTRS,0.04,Financials,United States,USD
+FANUC CORP,6954,0.04,Industrials,Japan,JPY
+FISERV,FISV,0.04,Financials,United States,USD
+COGNIZANT TECHNOLOGY SOLUTIONS CLA,CTSH,0.04,Information Technology,United States,USD
+M&T BANK,MTB,0.04,Financials,United States,USD
+SWISS LIFE HOLDING AG,SLHN,0.04,Financials,Switzerland,CHF
+ADIDAS N AG,ADS,0.04,Consumer Discretionary,Germany,EUR
+HUNTINGTON BANCSHARES INC,HBAN,0.04,Financials,United States,USD
+RAYMOND JAMES,RJF,0.04,Financials,United States,USD
+RENESAS ELECTRONICS CORP,6723,0.04,Information Technology,Japan,JPY
+REVOLUTION MEDICINES,RVMD,0.04,Health Care,United States,USD
+SKANDINAVISKA ENSKILDA BANKEN,SEB A,0.04,Financials,Sweden,SEK
+OTIS WORLDWIDE,OTIS,0.04,Industrials,United States,USD
+DOLLAR GENERAL CORP,DG,0.03,Consumer Staples,United States,USD
+STEEL DYNAMICS INC,STLD,0.03,Materials,United States,USD
+ORANGE SA,ORA,0.03,Communication,France,EUR
+TELEDYNE TECHNOLOGIES,TDY,0.03,Information Technology,United States,USD
+MERCEDES-BENZ GROUP N AG,MBG,0.03,Consumer Discretionary,Germany,EUR
+ASTERA LABS,ALAB,0.03,Information Technology,United States,USD
+TDK,6762,0.03,Information Technology,Japan,JPY
+QUEST DIAGNOSTICS INC,DGX,0.03,Health Care,United States,USD
+CINCINNATI FINANCIAL,CINF,0.03,Financials,United States,USD
+AMADEUS IT GROUP,AMS,0.03,Consumer Discretionary,Spain,EUR
+LABCORP HOLDINGS,LH,0.03,Health Care,United States,USD
+FORTIS,FTS,0.03,Utilities,Canada,CAD
+AMERICAN WATER WORKS,AWK,0.03,Utilities,United States,USD
+ARES MANAGEMENT CLASS A,ARES,0.03,Financials,United States,USD
+FERROVIAL NV,FER,0.03,Industrials,Spain,EUR
+ROCKET LAB CORP,RKLB,0.03,Industrials,United States,USD
+CORPAY,CPAY,0.03,Financials,United States,USD
+EXPEDIA GROUP,EXPE,0.03,Consumer Discretionary,United States,USD
+CAMECO,CCO,0.03,Energy,Canada,CAD
+COPART,CPRT,0.03,Industrials,United States,USD
+NOMURA HOLDINGS,8604,0.03,Financials,Japan,JPY
+PEMBINA PIPELINE,PPL,0.03,Energy,Canada,CAD
+LIVE NATION ENTERTAINMENT,LYV,0.03,Communication,United States,USD
+VERALTO,VLTO,0.03,Industrials,United States,USD
+EMCOR GROUP,EME,0.03,Industrials,United States,USD
+ULTA BEAUTY INC,ULTA,0.03,Consumer Discretionary,United States,USD
+ESTEE LAUDER INC CLASS A,EL,0.03,Consumer Staples,United States,USD
+RESONA HOLDINGS,8308,0.03,Financials,Japan,JPY
+FLEX LTD,FLEX,0.03,Information Technology,United States,USD
+DTE ENERGY,DTE,0.03,Utilities,United States,USD
+LOBLAW COMPANIES LTD,L,0.03,Consumer Staples,Canada,CAD
+DOLLAR TREE INC,DLTR,0.03,Consumer Staples,United States,USD
+ROYALTY PHARMA PLC CLASS A,RPRX,0.03,Health Care,United States,USD
+DOVER,DOV,0.03,Industrials,United States,USD
+AXON ENTERPRISE,AXON,0.03,Industrials,United States,USD
+AVIVA PLC,AV.,0.03,Financials,United Kingdom,GBP
+DNB BANK,DNB,0.03,Financials,Norway,NOK
+KBC GROEP,KBC,0.03,Financials,Belgium,EUR
+PPG INDUSTRIES,PPG,0.03,Materials,United States,USD
+ATMOS ENERGY,ATO,0.03,Utilities,United States,USD
+HALLIBURTON,HAL,0.03,Energy,United States,USD
+ERICSSON B,ERIC B,0.03,Information Technology,Sweden,SEK
+HP INC,HPQ,0.03,Information Technology,United States,USD
+FUJIFILM HOLDINGS,4901,0.03,Information Technology,Japan,JPY
+BRIDGESTONE,5108,0.03,Consumer Discretionary,Japan,JPY
+BROOKFIELD INFRASTRUCTURE PARTNERS,BIP,0.03,Utilities,Canada,CAD
+ZSCALER,ZS,0.03,Information Technology,United States,USD
+EVERSOURCE ENERGY,ES,0.03,Utilities,United States,USD
+TWILIO CLASS A,TWLO,0.03,Information Technology,United States,USD
+ON SEMICONDUCTOR CORP,ON,0.03,Information Technology,United States,USD
+DARDEN RESTAURANTS,DRI,0.03,Consumer Discretionary,United States,USD
+AERCAP HOLDINGS,AER,0.03,Industrials,Netherlands,USD
+WEST PHARMACEUTICAL SERVICES,WST,0.03,Health Care,United States,USD
+SUMITOMO ELECTRIC INDUSTRIES,5802,0.03,Consumer Discretionary,Japan,JPY
+QBE INSURANCE GROUP,QBE,0.03,Financials,Australia,AUD
+CELESTICA,CLS,0.03,Information Technology,Canada,CAD
+CITIZENS FINANCIAL GROUP INC,CFG,0.03,Financials,United States,USD
+TAPESTRY,TPR,0.03,Consumer Discretionary,United States,USD
+CENTERPOINT ENERGY,CNP,0.03,Utilities,United States,USD
+TECHTRONIC INDUSTRIES,669,0.03,Industrials,Hong Kong,HKD
+VERISIGN,VRSN,0.03,Information Technology,United States,USD
+STMICROELECTRONICS,STMPA,0.03,Information Technology,France,EUR
+VICI PPTYS INC,VICI,0.03,Real Estate,United States,USD
+OMNICOM GROUP INC,OMC,0.03,Communication,United States,USD
+HERSHEY FOODS,HSY,0.03,Consumer Staples,United States,USD
+VERISK ANALYTICS,VRSK,0.03,Industrials,United States,USD
+SEA ADS REPRESENTING LTD CLASS A,SE,0.03,Consumer Discretionary,Singapore,USD
+HEIDELBERG MATERIALS AG,HEI,0.03,Materials,Germany,EUR
+SAMPO CLASS A,SAMPO,0.03,Financials,Finland,EUR
+FIRSTENERGY CORP,FE,0.03,Utilities,United States,USD
+MONGODB CLASS A,MDB,0.03,Information Technology,United States,USD
+EXPEDITORS INTERNATIONAL OF WASHIN,EXPD,0.03,Industrials,United States,USD
+HEINEKEN NV,HEIA,0.03,Consumer Staples,Netherlands,EUR
+BANK LEUMI LE ISRAEL,LUMI,0.03,Financials,Israel,ILS
+JABIL,JBL,0.03,Information Technology,United States,USD
+CASEYS GENERAL STORES,CASY,0.03,Consumer Staples,United States,USD
+CHURCH AND DWIGHT INC,CHD,0.03,Consumer Staples,United States,USD
+EQUINOR,EQNR,0.03,Energy,Norway,NOK
+PPL CORP,PPL,0.03,Utilities,United States,USD
+STERIS,STE,0.03,Health Care,United States,USD
+CANON,7751,0.03,Information Technology,Japan,JPY
+SUMITOMO MITSUI TRUST GROUP,8309,0.03,Financials,Japan,JPY
+PULTEGROUP,PHM,0.03,Consumer Discretionary,United States,USD
+DISCO CORP,6146,0.03,Information Technology,Japan,JPY
+MITSUI FUDOSAN,8801,0.03,Real Estate,Japan,JPY
+ABN AMRO BANK NV,ABN,0.03,Financials,Netherlands,EUR
+VODAFONE GROUP PLC,VOD,0.03,Communication,United Kingdom,GBP
+VEOLIA ENVIRON. SA,VIE,0.03,Utilities,France,EUR
+ATI,ATI,0.03,Industrials,United States,USD
+MITSUBISHI ESTATE CO LTD,8802,0.03,Real Estate,Japan,JPY
+ARCELORMITTAL SA,MT,0.03,Materials,France,EUR
+RESTAURANTS BRANDS INTERNATIONAL,QSR,0.03,Consumer Discretionary,Canada,CAD
+ATLAS COPCO CLASS B,ATCO B,0.03,Industrials,Sweden,SEK
+MARKEL GROUP,MKL,0.03,Financials,United States,USD
+NEXT PLC,NXT,0.03,Consumer Discretionary,United Kingdom,GBP
+THALES SA,HO,0.03,Industrials,France,EUR
+TECK RESOURCES SUBORDINATE VOTING,TECK.B,0.03,Materials,Canada,CAD
+INTERCONTINENTAL HOTELS GROUP PLC,IHG,0.03,Consumer Discretionary,United Kingdom,USD
+FRESENIUS N,FRE,0.03,Health Care,Germany,EUR
+PUBLICIS GROUPE,PUB,0.03,Communication,France,EUR
+ADYEN,ADYEN,0.03,Financials,Netherlands,EUR
+QNITY ELECTRONICS,Q,0.03,Information Technology,United States,USD
+WILLIAMS SONOMA,WSM,0.03,Consumer Discretionary,United States,USD
+PRINCIPAL FINANCIAL GROUP INC,PFG,0.03,Financials,United States,USD
+EDISON INTERNATIONAL,EIX,0.03,Utilities,United States,USD
+SINGAPORE TELECOMMUNICATIONS LTD,Z74,0.03,Communication,Singapore,SGD
+REGIONS FINANCIAL,RF,0.03,Financials,United States,USD
+XYLEM INC,XYL,0.03,Industrials,United States,USD
+ARISTOCRAT LEISURE,ALL,0.03,Consumer Discretionary,Australia,AUD
+TOYOTA TSUSHO,8015,0.03,Industrials,Japan,JPY
+LEONARDO FINMECCANICA SPA,LDO,0.03,Industrials,Italy,EUR
+FUJIKURA,5803,0.03,Industrials,Japan,JPY
+COCA COLA EUROPACIFIC PARTNERS PLC,CCEP,0.03,Consumer Staples,Netherlands,USD
+SUZUKI MOTOR,7269,0.03,Consumer Discretionary,Japan,JPY
+BOC HONG KONG HOLDINGS LTD,2388,0.03,Financials,Hong Kong,HKD
+ORIENTAL LAND,4661,0.03,Consumer Discretionary,Japan,JPY
+ATLASSIAN CORP CLASS A,TEAM,0.03,Information Technology,United States,USD
+HUBBELL INC,HUBB,0.03,Industrials,United States,USD
+TECHNIPFMC PLC,FTI,0.03,Energy,United States,USD
+ROIVANT SCIENCES LTD,ROIV,0.03,Health Care,United States,USD
+JAPAN POST HOLDINGS LTD,6178,0.03,Financials,Japan,JPY
+LPL FINANCIAL HOLDINGS,LPLA,0.03,Financials,United States,USD
+KINROSS GOLD,K,0.03,Materials,Canada,CAD
+GEBERIT AG,GEBN,0.03,Industrials,Switzerland,CHF
+TERUMO,4543,0.03,Health Care,Japan,JPY
+AENA SME SA,AENA,0.03,Industrials,Spain,EUR
+PACKAGING CORP OF AMERICA,PKG,0.03,Materials,United States,USD
+ENTEGRIS INC,ENTG,0.03,Information Technology,United States,USD
+SEVEN & I HOLDINGS,3382,0.03,Consumer Staples,Japan,JPY
+NORTHERN STAR RESOURCES LTD,NST,0.03,Materials,Australia,AUD
+AJINOMOTO,2802,0.03,Consumer Staples,Japan,JPY
+T ROWE PRICE GROUP,TROW,0.03,Financials,United States,USD
+KONINKLIJKE PHILIPS,PHIA,0.03,Health Care,Netherlands,EUR
+BANCA MONTE DEI PASCHI DI SIENA SP,BMPS,0.03,Financials,Italy,EUR
+NN GROUP,NN,0.03,Financials,Netherlands,EUR
+LIBERTY MEDIA SERIES C,FWONK,0.03,Communication,United States,USD
+BROWN & BROWN INC,BRO,0.03,Financials,United States,USD
+VESTAS WIND SYSTEMS,VWS,0.03,Industrials,Denmark,DKK
+PTC,PTC,0.03,Information Technology,United States,USD
+NOVOZYMES B,NSIS B,0.03,Materials,Denmark,DKK
+AMRIZE AG,AMRZ,0.03,Materials,United States,USD
+SMURFIT WESTROCK PLC,SW,0.03,Materials,United States,USD
+MICHELIN,ML,0.03,Consumer Discretionary,France,EUR
+COINBASE GLOBAL CLASS A,COIN,0.03,Financials,United States,USD
+GLOBAL PAYMENTS INC,GPN,0.03,Financials,United States,USD
+CDW,CDW,0.03,Information Technology,United States,USD
+UNITED THERAPEUTICS,UTHR,0.03,Health Care,United States,USD
+FOX CLASS A,FOXA,0.03,Communication,United States,USD
+KYOCERA,6971,0.03,Information Technology,Japan,JPY
+KAO,4452,0.03,Consumer Staples,Japan,JPY
+BANDAI NAMCO HOLDINGS INC,7832,0.03,Consumer Discretionary,Japan,JPY
+INTERNATIONAL FLAVORS & FRAGRANCES,IFF,0.03,Materials,United States,USD
+WOLTERS KLUWER,WKL,0.03,Industrials,Netherlands,EUR
+BROADRIDGE FINANCIAL SOLUTIONS INC,BR,0.03,Industrials,United States,USD
+KRAFT HEINZ,KHC,0.03,Consumer Staples,United States,USD
+NISOURCE,NI,0.03,Utilities,United States,USD
+ALNYLAM PHARMACEUTICALS,ALNY,0.02,Health Care,United States,USD
+RELIANCE STEEL & ALUMINUM,RS,0.02,Materials,United States,USD
+EQUIFAX,EFX,0.02,Industrials,United States,USD
+DOW,DOW,0.02,Materials,United States,USD
+CENTRAL JAPAN RAILWAY,9022,0.02,Industrials,Japan,JPY
+EXPAND ENERGY,EXE,0.02,Energy,United States,USD
+CMS ENERGY,CMS,0.02,Utilities,United States,USD
+ZOOM COMMUNICATIONS CLASS A,ZM,0.02,Information Technology,United States,USD
+NIPPON STEEL,5401,0.02,Materials,Japan,JPY
+DUPONT DE NEMOURS,DD,0.02,Industrials,United States,USD
+EAST JAPAN RAILWAY,9020,0.02,Industrials,Japan,JPY
+KONE,KNEBV,0.02,Industrials,Finland,EUR
+SYNCHRONY FINANCIAL,SYF,0.02,Financials,United States,USD
+ENEOS HOLDINGS,5020,0.02,Energy,Japan,JPY
+ZIMMER BIOMET HOLDINGS,ZBH,0.02,Health Care,United States,USD
+SVENSKA HANDELSBANKEN-A SHS,SHB A,0.02,Financials,Sweden,SEK
+SMC (JAPAN) CORP,6273,0.02,Industrials,Japan,JPY
+BMW,BMW,0.02,Consumer Discretionary,Germany,EUR
+CK HUTCHISON HOLDINGS,1,0.02,Industrials,Hong Kong,HKD
+SUN HUNG KAI PROPERTIES LTD,16,0.02,Real Estate,Hong Kong,HKD
+BEST BUY,BBY,0.02,Consumer Discretionary,United States,USD
+AMCOR PLC,AMCR,0.02,Materials,United States,USD
+EVERGY,EVRG,0.02,Utilities,United States,USD
+TRACTOR SUPPLY,TSCO,0.02,Consumer Discretionary,United States,USD
+MERCK,MRK,0.02,Health Care,Germany,EUR
+MEDLINE CLASS A,MDLN,0.02,Health Care,United States,USD
+DAIMLER TRUCK HOLDING E AG,DTG,0.02,Industrials,Germany,EUR
+HEXAGON CLASS B,HEXA B,0.02,Information Technology,Sweden,SEK
+HELVETIA BALOISE HOLDING N AG,HBAN,0.02,Financials,Switzerland,CHF
+CREDO TECHNOLOGY GROUP HOLDING LTD,CRDO,0.02,Information Technology,United States,USD
+XPO,XPO,0.02,Industrials,United States,USD
+LEGAL AND GENERAL GROUP PLC,LGEN,0.02,Financials,United Kingdom,GBP
+BANK OF IRELAND GROUP PLC,BIRG,0.02,Financials,Ireland,EUR
+CONSTELLATION BRANDS CLASS A,STZ,0.02,Consumer Staples,United States,USD
+CAPGEMINI,CAP,0.02,Information Technology,France,EUR
+FORTIVE,FTV,0.02,Industrials,United States,USD
+SWISSCOM AG,SCMN,0.02,Communication,Switzerland,CHF
+SKYWORKS SOLUTIONS,SWKS,0.02,Information Technology,United States,USD
+SAAB CLASS B,SAAB B,0.02,Industrials,Sweden,SEK
+BANK HAPOALIM BM,POLI,0.02,Financials,Israel,ILS
+INCYTE CORP,INCY,0.02,Health Care,United States,USD
+ELBIT SYSTEMS,ESLT,0.02,Industrials,Israel,ILS
+DSM FIRMENICH AG,DSFIR,0.02,Materials,Netherlands,EUR
+NEBIUS NV CLASS A,NBIS,0.02,Information Technology,Netherlands,USD
+BROOKFIELD ASSET MANAGEMENT VOTING,BAM,0.02,Financials,Canada,CAD
+NRG ENERGY INC,NRG,0.02,Utilities,United States,USD
+BRAMBLES,BXB,0.02,Industrials,Australia,AUD
+GENERAL MILLS INC,GIS,0.02,Consumer Staples,United States,USD
+LOEWS,L,0.02,Financials,United States,USD
+SHARKNINJA,SN,0.02,Consumer Discretionary,United States,USD
+SBA COMMUNICATIONS REIT CORP CLASS,SBAC,0.02,Real Estate,United States,USD
+COLES GROUP LTD,COL,0.02,Consumer Staples,Australia,AUD
+MTU AERO ENGINES HOLDING AG,MTX,0.02,Industrials,Germany,EUR
+DENSO,6902,0.02,Consumer Discretionary,Japan,JPY
+ALLIANT ENERGY CORP,LNT,0.02,Utilities,United States,USD
+HEICO CLASS A,HEI A,0.02,Industrials,United States,USD
+UNIVERSAL MUSIC GROUP,UMG,0.02,Communication,Netherlands,EUR
+CLP HOLDINGS,2,0.02,Utilities,Hong Kong,HKD
+MASCO,MAS,0.02,Industrials,United States,USD
+F5,FFIV,0.02,Information Technology,United States,USD
+KEYCORP,KEY,0.02,Financials,United States,USD
+SGS SA,SGSN,0.02,Industrials,Switzerland,CHF
+BPER BANCA,BPE,0.02,Financials,Italy,EUR
+SANTOS,STO,0.02,Energy,Australia,AUD
+SECOM,9735,0.02,Industrials,Japan,JPY
+SNAP ON INC,SNA,0.02,Industrials,United States,USD
+INPEX,1605,0.02,Energy,Japan,JPY
+BOMBARDIER CLASS B,BBD.B,0.02,Industrials,Canada,CAD
+KERRY GROUP PLC,KRZ,0.02,Consumer Staples,Ireland,EUR
+IMPERIAL OIL LTD,IMO,0.02,Energy,Canada,CAD
+FIRST CITIZENS BANCSHARES CLASS A,FCNCA,0.02,Financials,United States,USD
+CF INDUSTRIES HOLDINGS INC,CF,0.02,Materials,United States,USD
+NVENT ELECTRIC PLC,NVT,0.02,Industrials,United States,USD
+KONINKLIJKE KPN NV,KPN,0.02,Communication,Netherlands,EUR
+BANCO DE SABADELL,SAB,0.02,Financials,Spain,EUR
+AFFIRM HOLDINGS CLASS A,AFRM,0.02,Financials,United States,USD
+HANNOVER RUECK,HNR1,0.02,Financials,Germany,EUR
+ESSEX PROPERTY TRUST REIT,ESS,0.02,Real Estate,United States,USD
+RB GLOBAL,RBA,0.02,Industrials,Canada,CAD
+TYSON FOODS INC CLASS A,TSN,0.02,Consumer Staples,United States,USD
+NORDSON,NDSN,0.02,Industrials,United States,USD
+WR BERKLEY,WRB,0.02,Financials,United States,USD
+NITTO DENKO,6988,0.02,Materials,Japan,JPY
+WSP GLOBAL,WSP,0.02,Industrials,Canada,CAD
+KIMCO REALTY REIT CORP,KIM,0.02,Real Estate,United States,USD
+BALL CORP,BALL,0.02,Materials,United States,USD
+JB HUNT TRANSPORT SERVICES,JBHT,0.02,Industrials,United States,USD
+POSTE ITALIANE,PST,0.02,Financials,Italy,EUR
+AIB GROUP PLC,A5G,0.02,Financials,Ireland,EUR
+SHIONOGI,4507,0.02,Health Care,Japan,JPY
+CH ROBINSON WORLDWIDE,CHRW,0.02,Industrials,United States,USD
+IDEX,IEX,0.02,Industrials,United States,USD
+GREAT WEST LIFECO INC,GWO,0.02,Financials,Canada,CAD
+SOFI TECHNOLOGIES,SOFI,0.02,Financials,United States,USD
+PARTNERS GROUP HOLDING AG,PGHN,0.02,Financials,Switzerland,CHF
+SIEMENS HEALTHINEERS AG,SHL,0.02,Health Care,Germany,EUR
+CURTISS WRIGHT,CW,0.02,Industrials,United States,USD
+JACOBS SOLUTIONS INC,J,0.02,Industrials,United States,USD
+FTAI AVIATION,FTAI,0.02,Industrials,United States,USD
+GENUINE PARTS,GPC,0.02,Consumer Discretionary,United States,USD
+EVEREST GROUP,EG,0.02,Financials,United States,USD
+NIPPON YUSEN,9101,0.02,Industrials,Japan,JPY
+BT GROUP PLC,BT.A,0.02,Communication,United Kingdom,GBP
+SS AND C TECHNOLOGIES HOLDINGS,SSNC,0.02,Industrials,United States,USD
+EVOLUTION MINING,EVN,0.02,Materials,Australia,AUD
+THOMSON REUTERS CORP,TRI,0.02,Industrials,Canada,CAD
+INTERNATIONAL PAPER,IP,0.02,Materials,United States,USD
+MAGNA INTERNATIONAL,MG,0.02,Consumer Discretionary,Canada,CAD
+SONOVA HOLDING AG,SOON,0.02,Health Care,Switzerland,CHF
+CGI INC CLASS A,GIB.A,0.02,Information Technology,Canada,CAD
+IBIDEN LTD,4062,0.02,Information Technology,Japan,JPY
+AEON,8267,0.02,Consumer Staples,Japan,JPY
+ASAHI GROUP HOLDINGS,2502,0.02,Consumer Staples,Japan,JPY
+NOMURA RESEARCH INSTITUTE,4307,0.02,Information Technology,Japan,JPY
+ASICS,7936,0.02,Consumer Discretionary,Japan,JPY
+TOURMALINE OIL CORP,TOU,0.02,Energy,Canada,CAD
+EDP ENERGIAS DE PORTUGAL,EDP,0.02,Utilities,Portugal,EUR
+FAIR ISAAC,FICO,0.02,Information Technology,United States,USD
+HEICO,HEI,0.02,Industrials,United States,USD
+INVITATION HOMES,INVH,0.02,Real Estate,United States,USD
+ESSITY CLASS B,ESSITY B,0.02,Consumer Staples,Sweden,SEK
+DAIWA SECURITIES GROUP,8601,0.02,Financials,Japan,JPY
+RYOHIN KEIKAKU,7453,0.02,Consumer Discretionary,Japan,JPY
+COMPUTERSHARE LTD,CPU,0.02,Industrials,Australia,AUD
+KIRIN HOLDINGS,2503,0.02,Consumer Staples,Japan,JPY
+ACS ACTIVIDADES DE CONSTRUCCION Y,ACS,0.02,Industrials,Spain,EUR
+SCHINDLER HOLDING PAR AG,SCHP,0.02,Industrials,Switzerland,CHF
+HALMA PLC,HLMA,0.02,Information Technology,United Kingdom,GBP
+VAT GROUP AG,VACN,0.02,Industrials,Switzerland,CHF
+DASSAULT SYSTEMES,DSY,0.02,Information Technology,France,EUR
+FORTESCUE LTD,FMG,0.02,Materials,Australia,AUD
+TEXAS PACIFIC LAND,TPL,0.02,Energy,United States,USD
+LEIDOS HOLDINGS,LDOS,0.02,Industrials,United States,USD
+TRANSUNION,TRU,0.02,Industrials,United States,USD
+KANSAI ELECTRIC POWER,9503,0.02,Utilities,Japan,JPY
+KONAMI GROUP,9766,0.02,Communication,Japan,JPY
+JULIUS BAER GRUPPE AG,BAER,0.02,Financials,Switzerland,CHF
+TOAST CLASS A,TOST,0.02,Financials,United States,USD
+TRADEWEB MARKETS INC CLASS A,TW,0.02,Financials,United States,USD
+CREDIT AGRICOLE SA,ACA,0.02,Financials,France,EUR
+EPIROC CLASS A,EPI A,0.02,Industrials,Sweden,SEK
+BURLINGTON STORES,BURL,0.02,Consumer Discretionary,United States,USD
+ROCHE HOLDING AG,RO,0.02,Health Care,Switzerland,CHF
+SUNCORP GROUP,SUN,0.02,Financials,Australia,AUD
+NVR,NVR,0.02,Consumer Discretionary,United States,USD
+EURONEXT NV,ENX,0.02,Financials,France,EUR
+KONGSBERG GRUPPEN,KOG,0.02,Industrials,Norway,NOK
+VOLKSWAGEN NON-VOTING PREF AG,VOW3,0.02,Consumer Discretionary,Germany,EUR
+FIRST SOLAR,FSLR,0.02,Information Technology,United States,USD
+ALFA LAVAL,ALFA,0.02,Industrials,Sweden,SEK
+ENDESA SA,ELE,0.02,Utilities,Spain,EUR
+PAN AMERICAN SILVER,PAAS,0.02,Materials,Canada,CAD
+FINECOBANK BANCA FINECO,FBK,0.02,Financials,Italy,EUR
+SEGRO REIT PLC,SGRO,0.02,Real Estate,United Kingdom,GBP
+STRAUMANN HOLDING AG,STMN,0.02,Health Care,Switzerland,CHF
+OBIC LTD,4684,0.02,Information Technology,Japan,JPY
+UNITED UTILITIES GROUP PLC,UU.,0.02,Utilities,United Kingdom,GBP
+MITSUI OSK LINES LTD,9104,0.02,Industrials,Japan,JPY
+FIDELITY NATIONAL INFORMATION SERV,FIS,0.02,Financials,United States,USD
+LOGITECH INTERNATIONAL,LOGN,0.02,Information Technology,Switzerland,CHF
+INFORMA PLC,INF,0.02,Communication,United Kingdom,GBP
+BANCO BPM,BAMI,0.02,Financials,Italy,EUR
+COREWEAVE CLASS A,CRWV,0.02,Information Technology,United States,USD
+THE SAGE GROUP,SGE,0.02,Information Technology,United Kingdom,GBP
+PERNOD RICARD SA,RI,0.02,Consumer Staples,France,EUR
+LYONDELLBASELL INDUSTRIES CLASS A,LYB,0.02,Materials,United States,USD
+FISHER AND PAYKEL HEALTHCARE CORPO,FPH,0.02,Health Care,New Zealand,NZD
+IHI,7013,0.02,Industrials,Japan,JPY
+TOWER SEMICONDUCTOR,TSEM,0.02,Information Technology,Israel,ILS
+KUBOTA,6326,0.02,Industrials,Japan,JPY
+LENNAR A CLASS A,LEN,0.02,Consumer Discretionary,United States,USD
+INSURANCE AUSTRALIA GROUP,IAG,0.02,Financials,Australia,AUD
+EMERA INC,EMA,0.02,Utilities,Canada,CAD
+CELLNEX TELECOM,CLNX,0.02,Communication,Spain,EUR
+TERNA RETE ELETTRICA NAZIONALE,TRN,0.02,Utilities,Italy,EUR
+BOLIDEN,BOL,0.02,Materials,Sweden,SEK
+HENKEL & KGAA PREF AG,HEN3,0.02,Consumer Staples,Germany,EUR
+CHECK POINT SOFTWARE TECHNOLOGIES,CHKP,0.02,Information Technology,Israel,USD
+ORIGIN ENERGY,ORG,0.02,Utilities,Australia,AUD
+DAIWA HOUSE INDUSTRY,1925,0.02,Real Estate,Japan,JPY
+TELSTRA GROUP,TLS,0.02,Communication,Australia,AUD
+SYMRISE AG,SY1,0.02,Materials,Germany,EUR
+FEDEX FREIGHT HOLDING COMPANY INC,FDXF,0.02,Industrials,United States,USD
+DELTA AIR LINES,DAL,0.02,Industrials,United States,USD
+WHITECAP RESOURCES INC,WCP,0.02,Energy,Canada,CAD
+SAMSARA CLASS A,IOT,0.02,Information Technology,United States,USD
+W. P. CAREY REIT,WPC,0.02,Real Estate,United States,USD
+KINGSPAN GROUP PLC,KRX,0.02,Industrials,Ireland,EUR
+VONOVIA SE,VNA,0.02,Real Estate,Germany,EUR
+POWER ASSETS HOLDINGS,6,0.02,Utilities,Hong Kong,HKD
+NATURGY ENERGY GROUP SA,NTGY,0.02,Utilities,Spain,EUR
+FIRST QUANTUM MINERALS,FM,0.02,Materials,Canada,CAD
+KERING SA,KER,0.02,Consumer Discretionary,France,EUR
+IA FINANCIAL INC,IAG,0.02,Financials,Canada,CAD
+LASERTEC,6920,0.02,Information Technology,Japan,JPY
+OSAKA GAS,9532,0.02,Utilities,Japan,JPY
+SUPER MICRO COMPUTER INC,SMCI,0.02,Information Technology,United States,USD
+ROCKET COMPANIES INC CLASS A,RKT,0.02,Financials,United States,USD
+SWISS PRIME SITE AG,SPSN,0.02,Real Estate,Switzerland,CHF
+ASAHI KASEI,3407,0.02,Materials,Japan,JPY
+KUEHNE UND NAGEL INTERNATIONAL AG,KNIN,0.02,Industrials,Switzerland,CHF
+EQT,EQT,0.02,Financials,Sweden,SEK
+CARPENTER TECHNOLOGY,CRS,0.02,Industrials,United States,USD
+WARTSILA,WRT1V,0.02,Industrials,Finland,EUR
+COEUR MINING,CDE,0.02,Materials,United States,USD
+METRO,MRU,0.02,Consumer Staples,Canada,CAD
+HYDRO ONE,H,0.02,Utilities,Canada,CAD
+TELEFONICA SA,TEF,0.02,Communication,Spain,EUR
+TOKYO GAS LTD,9531,0.02,Utilities,Japan,JPY
+GEORGE WESTON,WN,0.02,Consumer Staples,Canada,CAD
+COMMERZBANK AG,CBK,0.02,Financials,Germany,EUR
+ANTOFAGASTA PLC,ANTO,0.02,Materials,United Kingdom,GBP
+CARLSBERG AS CL B,CARL B,0.02,Consumer Staples,Denmark,DKK
+LINK REAL ESTATE INVESTMENT TRUST,823,0.02,Real Estate,Hong Kong,HKD
+TORAY INDUSTRIES,3402,0.02,Materials,Japan,JPY
+CK ASSET HOLDINGS LTD,1113,0.01,Real Estate,Hong Kong,HKD
+ASR NEDERLAND,ASRNL,0.01,Financials,Netherlands,EUR
+JAPAN EXCHANGE GROUP,8697,0.01,Financials,Japan,JPY
+T&D HOLDINGS,8795,0.01,Financials,Japan,JPY
+SCENTRE GROUP,SCG,0.01,Real Estate,Australia,AUD
+RESONAC HOLDINGS,4004,0.01,Materials,Japan,JPY
+SOUTH32,S32,0.01,Materials,Australia,AUD
+ROGERS COMMUNICATIONS NON-VOTING I,RCI.B,0.01,Communication,Canada,CAD
+AGEAS,AGS,0.01,Financials,Belgium,EUR
+KAJIMA,1812,0.01,Industrials,Japan,JPY
+TMX GROUP LTD,X,0.01,Financials,Canada,CAD
+OLYMPUS,7733,0.01,Health Care,Japan,JPY
+COCA COLA HBC AG,CCH,0.01,Consumer Staples,United Kingdom,GBP
+ADMIRAL GROUP PLC,ADM,0.01,Financials,United Kingdom,GBP
+SNAM,SRG,0.01,Utilities,Italy,EUR
+TELIA COMPANY,TELIA,0.01,Communication,Sweden,SEK
+UPM-KYMMENE,UPM,0.01,Materials,Finland,EUR
+INTERTEK GROUP PLC,ITRK,0.01,Industrials,United Kingdom,GBP
+ECHOSTAR CLASS A,ECHO,0.01,Communication,United States,USD
+SMITH AND NEPHEW PLC,SN.,0.01,Health Care,United Kingdom,GBP
+AEGON,AGN,0.01,Financials,Netherlands,EUR
+SMITHS GROUP PLC,SMIN,0.01,Industrials,United Kingdom,GBP
+SUMITOMO REALTY & DEVELOPMENT,8830,0.01,Real Estate,Japan,JPY
+LAS VEGAS SANDS,LVS,0.01,Consumer Discretionary,United States,USD
+ALTAGAS,ALA,0.01,Utilities,Canada,CAD
+SEVERN TRENT PLC,SVT,0.01,Utilities,United Kingdom,GBP
+AKZO NOBEL NV,AKZA,0.01,Materials,Netherlands,EUR
+UNIPOL ASSICURAZIONI SPA,UNI,0.01,Financials,Italy,EUR
+DIPLOMA PLC,DPLM,0.01,Industrials,United Kingdom,GBP
+BUNGE GLOBAL SA,BG,0.01,Consumer Staples,United States,USD
+RIVIAN AUTOMOTIVE CLASS A,RIVN,0.01,Consumer Discretionary,United States,USD
+UNIBAIL RODAMCO WE STAPLED UNITS,URW,0.01,Real Estate,France,EUR
+WASHINGTON H SOUL PATTINSON & COMP,SOL,0.01,Financials,Australia,AUD
+LUNDIN MINING,LUN,0.01,Materials,Canada,CAD
+ALAMOS GOLD CLASS A,AGI,0.01,Materials,Canada,CAD
+OBAYASHI,1802,0.01,Industrials,Japan,JPY
+BUNZL,BNZL,0.01,Industrials,United Kingdom,GBP
+HONG KONG AND CHINA GAS LTD,3,0.01,Utilities,Hong Kong,HKD
+BAWAG GROUP AG,BG,0.01,Financials,Austria,EUR
+SINGAPORE EXCHANGE,S68,0.01,Financials,Singapore,SGD
+RYANAIR HOLDINGS PLC,RYA,0.01,Industrials,Ireland,EUR
+RENTOKIL INITIAL PLC,RTO,0.01,Industrials,United Kingdom,GBP
+FORTUM,FORTUM,0.01,Utilities,Finland,EUR
+BE SEMICONDUCTOR INDUSTRIES NV,BESI,0.01,Information Technology,Netherlands,EUR
+NESTE,NESTE,0.01,Energy,Finland,EUR
+REDDIT CLASS A,RDDT,0.01,Communication,United States,USD
+HEINEKEN HOLDING NV,HEIO,0.01,Consumer Staples,Netherlands,EUR
+SUMITOMO METAL MINING,5713,0.01,Materials,Japan,JPY
+PAN PACIFIC INTERNATIONAL HOLDINGS,7532,0.01,Consumer Discretionary,Japan,JPY
+CHUBU ELECTRIC POWER INC,9502,0.01,Utilities,Japan,JPY
+BUREAU VERITAS SA,BVI,0.01,Industrials,France,EUR
+SEKISUI HOUSE,1928,0.01,Consumer Discretionary,Japan,JPY
+CAPITALAND INTEGRATED COMMERCIAL T,CICT,0.01,Real Estate,Singapore,SGD
+SIGMA HEALTHCARE,SIG,0.01,Health Care,Australia,AUD
+ROLLINS INC,ROL,0.01,Industrials,United States,USD
+SHISEIDO,4911,0.01,Consumer Staples,Japan,JPY
+GEA GROUP AG,G1A,0.01,Industrials,Germany,EUR
+MOWI,MOWI,0.01,Consumer Staples,Norway,NOK
+EVOLUTION,EVO,0.01,Consumer Discretionary,Sweden,SEK
+SINGAPORE TECHNOLOGIES ENGINEERING,S63,0.01,Industrials,Singapore,SGD
+MARKS AND SPENCER GROUP PLC,MKS,0.01,Consumer Staples,United Kingdom,GBP
+ORION CLASS B,ORNBV,0.01,Health Care,Finland,EUR
+JARDINE MATHESON HOLDINGS,J36,0.01,Industrials,Hong Kong,USD
+PANDORA,PNDORA,0.01,Consumer Discretionary,Denmark,DKK
+TOROMONT INDUSTRIES LTD,TIH,0.01,Industrials,Canada,CAD
+MIZRAHI TEFAHOT BANK LTD,MZTF,0.01,Financials,Israel,ILS
+TENARIS SA,TEN,0.01,Energy,Italy,EUR
+HONGKONG LAND HOLDINGS LTD,H78,0.01,Real Estate,Hong Kong,USD
+EQUINOX GOLD,EQX,0.01,Materials,Canada,CAD
+NEWS CLASS A,NWSA,0.01,Communication,United States,USD
+EUROFINS SCIENTIFIC,ERF,0.01,Health Care,France,EUR
+KEYERA,KEY,0.01,Energy,Canada,CAD
+METSO CORPORATION,METSO,0.01,Industrials,Finland,EUR
+YAMAHA MOTOR,7272,0.01,Consumer Discretionary,Japan,JPY
+AKER BP,AKRBP,0.01,Energy,Norway,NOK
+ATKINSREALIS GROUP INC,ATRL,0.01,Industrials,Canada,CAD
+MEDIBANK PRIVATE,MPL,0.01,Financials,Australia,AUD
+CCL INDUSTRIES CLASS B,CCL.B,0.01,Materials,Canada,CAD
+OMV,OMV,0.01,Energy,Austria,EUR
+STANTEC,STN,0.01,Industrials,Canada,CAD
+ACCOR SA,AC,0.01,Consumer Discretionary,France,EUR
+BOUYGUES SA,EN,0.01,Industrials,France,EUR
+GFL ENVIRONMENTAL SUBORDINATE VOTI,GFL,0.01,Industrials,Canada,CAD
+NOVA,NVMI,0.01,Information Technology,Israel,ILS
+FOX CLASS B,FOX,0.01,Communication,United States,USD
+ARITZIA SUBORDINATE VOTING,ATZ,0.01,Consumer Discretionary,Canada,CAD
+BANKINTER,BKT,0.01,Financials,Spain,EUR
+M&G PLC,MNG,0.01,Financials,United Kingdom,GBP
+APA GROUP UNITS,APA,0.01,Utilities,Australia,AUD
+EBARA,6361,0.01,Industrials,Japan,JPY
+ORSTED A/S,ORSTED,0.01,Utilities,Denmark,DKK
+SKANSKA B,SKA B,0.01,Industrials,Sweden,SEK
+MASTEC,MTZ,0.01,Industrials,United States,USD
+BANCO COMERCIAL PORTUGUES SA,BCP,0.01,Financials,Portugal,EUR
+COLOPLAST B,COLO B,0.01,Health Care,Denmark,DKK
+DAIFUKU,6383,0.01,Industrials,Japan,JPY
+QIAGEN,QIA,0.01,Health Care,Germany,EUR
+WEST JAPAN RAILWAY,9021,0.01,Industrials,Japan,JPY
+A P MOLLER MAERSK B,MAERSK B,0.01,Industrials,Denmark,DKK
+MONCLER,MONC,0.01,Consumer Discretionary,Italy,EUR
+MAGNUM ICE CREAM,MICC,0.01,Consumer Staples,Netherlands,EUR
+SBI HOLDINGS INC,8473,0.01,Financials,Japan,JPY
+SKF B,SKF B,0.01,Industrials,Sweden,SEK
+PHOENIX FINANCIAL LTD,PHOE,0.01,Financials,Israel,ILS
+KEPPEL,BN4,0.01,Industrials,Singapore,SGD
+UNITED AIRLINES HOLDINGS,UAL,0.01,Industrials,United States,USD
+KINGFISHER PLC,KGF,0.01,Consumer Discretionary,United Kingdom,GBP
+LY CORP,4689,0.01,Communication,Japan,JPY
+A P MOLLER MAERSK,MAERSK A,0.01,Industrials,Denmark,DKK
+TALANX AG,TLX,0.01,Financials,Germany,EUR
+SWEDISH ORPHAN BIOVITRUM,SOBI,0.01,Health Care,Sweden,SEK
+YOKOHAMA FINANCIAL GROUP,7186,0.01,Financials,Japan,JPY
+MITSUBISHI CHEMICAL GROUP,4188,0.01,Materials,Japan,JPY
+SINGAPORE AIRLINES LTD,C6L,0.01,Industrials,Singapore,SGD
+EIFFAGE SA,FGR,0.01,Industrials,France,EUR
+EISAI,4523,0.01,Health Care,Japan,JPY
+SUBARU,7270,0.01,Consumer Discretionary,Japan,JPY
+CAPCOM LTD,9697,0.01,Communication,Japan,JPY
+NORSK HYDRO,NHY,0.01,Materials,Norway,NOK
+NITORI HOLDINGS,9843,0.01,Consumer Discretionary,Japan,JPY
+ISRAEL DISCOUNT BANK LTD,DSCT,0.01,Financials,Israel,ILS
+YANGZIJIANG SHIPBUILDING (HOLDINGS,BS6,0.01,Industrials,Singapore,SGD
+THE SWATCH GROUP AG,UHR,0.01,Consumer Discretionary,Switzerland,CHF
+ENLIGHT RENEWABLE ENERGY,ENLT,0.01,Utilities,Israel,ILS
+NIDEC,6594,0.01,Industrials,Japan,JPY
+ENDEAVOUR MINING,EDV,0.01,Materials,United Kingdom,GBP
+TRELLEBORG B,TREL B,0.01,Industrials,Sweden,SEK
+KOKUSAI ELECTRIC,6525,0.01,Information Technology,Japan,JPY
+TAISEI,1801,0.01,Industrials,Japan,JPY
+TELE2 B,TEL2 B,0.01,Communication,Sweden,SEK
+COREBRIDGE FINANCIAL INC,CRBG,0.01,Financials,United States,USD
+AUCKLAND INTERNATIONAL AIRPORT,AIA,0.01,Industrials,New Zealand,NZD
+NIPPON PAINT HOLDINGS,4612,0.01,Materials,Japan,JPY
+TRYG,TRYG,0.01,Financials,Denmark,DKK
+CAE,CAE,0.01,Industrials,Canada,CAD
+BELIMO N AG,BEAN,0.01,Industrials,Switzerland,CHF
+UNICHARM,8113,0.01,Consumer Staples,Japan,JPY
+GALP ENERGIA SGPS SA CLASS B,GALP,0.01,Energy,Portugal,EUR
+RAIFFEISEN BANK INTERNATIONAL AG,RBI,0.01,Financials,Austria,EUR
+HENKEL AG,HEN,0.01,Consumer Staples,Germany,EUR
+LYNAS RARE EARTHS,LYC,0.01,Materials,Australia,AUD
+ADDTECH CLASS B,ADDT B,0.01,Industrials,Sweden,SEK
+KLEPIERRE REIT SA,LI,0.01,Real Estate,France,EUR
+BEIERSDORF AG,BEI,0.01,Consumer Staples,Germany,EUR
+TELENOR,TEL,0.01,Communication,Norway,NOK
+ASSOCIATED BRITISH FOODS PLC,ABF,0.01,Consumer Staples,United Kingdom,GBP
+CIRCLE INTERNET GROUP INC CLASS A,CRCL,0.01,Financials,United States,USD
+MELROSE INDUSTRIES PLC,MRO,0.01,Industrials,United Kingdom,GBP
+ASX LTD,ASX,0.01,Financials,Australia,AUD
+SARTORIUS PREF AG,SRT3,0.01,Health Care,Germany,EUR
+CARREFOUR SA,CA,0.01,Consumer Staples,France,EUR
+REXEL SA,RXL,0.01,Industrials,France,EUR
+KAWASAKI KISEN LTD,9107,0.01,Industrials,Japan,JPY
+CHOCOLADEFABRIKEN LINDT & SPRUENGL,LISP,0.01,Consumer Staples,Switzerland,CHF
+FRESENIUS MEDICAL CARE AG,FME,0.01,Health Care,Germany,EUR
+WISETECH GLOBAL,WTC,0.01,Information Technology,Australia,AUD
+WISE PLC CLASS A,WISE,0.01,Financials,United Kingdom,GBP
+MTR CORPORATION,66,0.01,Industrials,Hong Kong,HKD
+CONTINENTAL AG,CON,0.01,Consumer Discretionary,Germany,EUR
+FURUKAWA ELECTRIC LTD,5801,0.01,Industrials,Japan,JPY
+INDUSTRIVARDEN SERIES,INDU C,0.01,Financials,Sweden,SEK
+PEARSON PLC,PSON,0.01,Consumer Discretionary,United Kingdom,GBP
+FUJI ELECTRIC,6504,0.01,Industrials,Japan,JPY
+THE LOTTERY CORPORATION LTD,TLC,0.01,Consumer Discretionary,Australia,AUD
+KAWASAKI HEAVY INDUSTRIES,7012,0.01,Industrials,Japan,JPY
+WH GROUP,288,0.01,Consumer Staples,Hong Kong,HKD
+PRO MEDICUS,PME,0.01,Health Care,Australia,AUD
+SCHINDLER HOLDING AG,SCHN,0.01,Industrials,Switzerland,CHF
+BRENNTAG,BNR,0.01,Industrials,Germany,EUR
+CENTRICA PLC,CNA,0.01,Utilities,United Kingdom,GBP
+SECURITAS B,SECU B,0.01,Industrials,Sweden,SEK
+ORKLA,ORK,0.01,Consumer Staples,Norway,NOK
+SAPUTO,SAP,0.01,Consumer Staples,Canada,CAD
+GRAB HOLDINGS CLASS A,GRAB,0.01,Industrials,Singapore,USD
+DASSAULT AVIATION SA,AM,0.01,Industrials,France,EUR
+HENNES & MAURITZ,HM B,0.01,Consumer Discretionary,Sweden,SEK
+EPIROC CLASS B,EPI B,0.01,Industrials,Sweden,SEK
+STELLANTIS,STLAM,0.01,Consumer Discretionary,Italy,EUR
+YOKOGAWA ELECTRIC,6841,0.01,Information Technology,Japan,JPY
+STANDARD LIFE PLC,SDLF,0.01,Financials,United Kingdom,GBP
+BEIJER REF CLASS B,BEIJ B,0.01,Industrials,Sweden,SEK
+ELIA GROUP SA,ELI,0.01,Utilities,Belgium,EUR
+CANADIAN TIRE LTD CLASS A,CTC.A,0.01,Consumer Discretionary,Canada,CAD
+HYATT HOTELS CORP CLASS A,H,0.01,Consumer Discretionary,United States,USD
+TFI INTERNATIONAL,TFII,0.01,Industrials,Canada,CAD
+INTERNATIONAL AIRLINES GROUP,IAG,0.01,Industrials,Spain,EUR
+EXOR NV,EXO,0.01,Financials,Netherlands,EUR
+NEXON,3659,0.01,Communication,Japan,JPY
+CHOCOLADEFABRIKEN LINDT & SPRUENGL,LISN,0.01,Consumer Staples,Switzerland,CHF
+KNORR BREMSE AG,KBX,0.01,Industrials,Germany,EUR
+KESKO CORP CLASS B,KESKOB,0.01,Consumer Staples,Finland,EUR
+DELIVERY HERO V,DHE1,0.01,Consumer Discretionary,Germany,EUR
+IDEMITSU KOSAN LTD,5019,0.01,Energy,Japan,JPY
+GROUPE BRUXELLES LAMBERT NV,GBLB,0.01,Financials,Belgium,EUR
+KIKKOMAN CORP,2801,0.01,Consumer Staples,Japan,JPY
+SAINSBURY(J) PLC,SBRY,0.01,Consumer Staples,United Kingdom,GBP
+CHIBA BANK,8331,0.01,Financials,Japan,JPY
+ZALANDO,ZAL,0.01,Consumer Discretionary,Germany,EUR
+OTSUKA CORP,4768,0.01,Information Technology,Japan,JPY
+SHIMANO INC,7309,0.01,Consumer Discretionary,Japan,JPY
+JX ADVANCED METALS CORP,5016,0.01,Materials,Japan,JPY
+MITSUBISHI HC CAPITAL INC,8593,0.01,Financials,Japan,JPY
+SPIRAX GROUP PLC,SPX,0.01,Industrials,United Kingdom,GBP
+GETLINK,GET,0.01,Industrials,France,EUR
+SHIMIZU,1803,0.01,Industrials,Japan,JPY
+IPSEN SA,IPN,0.01,Health Care,France,EUR
+INDUTRADE,INDT,0.01,Industrials,Sweden,SEK
+FRESNILLO PLC,FRES,0.01,Materials,United Kingdom,GBP
+MINEBEA MITSUMI INC,6479,0.01,Industrials,Japan,JPY
+DAI NIPPON PRINTING,7912,0.01,Industrials,Japan,JPY
+GALAXY ENTERTAINMENT GROUP,27,0.01,Consumer Discretionary,Hong Kong,HKD
+HKT TRUST AND HKT UNITS,6823,0.01,Communication,Hong Kong,HKD
+SCREEN HOLDINGS LTD,7735,0.01,Information Technology,Japan,JPY
+GILDAN ACTIVEWEAR,GIL,0.01,Consumer Discretionary,Canada,CAD
+INFRATIL LTD,IFT,0.01,Financials,New Zealand,NZD
+SARTORIUS STEDIM BIOTECH SA,DIM,0.01,Health Care,France,EUR
+WHARF REAL ESTATE INVESTMENT COMPA,1997,0.01,Real Estate,Hong Kong,HKD
+DEUTSCHE LUFTHANSA AG,LHA,0.01,Industrials,Germany,EUR
+BCE INC,BCE,0.01,Communication,Canada,CAD
+SVENSKA CELLULOSA B,SCA B,0.01,Materials,Sweden,SEK
+LIFCO CLASS B,LIFCO B,0.01,Industrials,Sweden,SEK
+INDRA SISTEMAS SA,IDR,0.01,Information Technology,Spain,EUR
+SYENSQO NV,SYENS,0.01,Materials,Belgium,EUR
+HOCHTIEF AG,HOT,0.01,Industrials,Germany,EUR
+MAKITA,6586,0.01,Industrials,Japan,JPY
+YARA INTERNATIONAL,YAR,0.01,Materials,Norway,NOK
+ITALGAS,IG,0.01,Utilities,Italy,EUR
+NIBE INDUSTRIER CLASS B,NIBE B,0.01,Industrials,Sweden,SEK
+AMUNDI SA,AMUN,0.01,Financials,France,EUR
+EMS-CHEMIE HOLDING AG,EMSN,0.01,Materials,Switzerland,CHF
+ISUZU MOTORS,7202,0.01,Consumer Discretionary,Japan,JPY
+HENSOLDT AG,HAG,0.01,Industrials,Germany,EUR
+TOHO (TOKYO),9602,0.01,Communication,Japan,JPY
+BARRY CALLEBAUT AG,BARN,0.01,Consumer Staples,Switzerland,CHF
+RENAULT SA,RNO,0.01,Consumer Discretionary,France,EUR
+HAREL INSURANCE INVESTMENTS & FINA,HARL,0.01,Financials,Israel,ILS
+QANTAS AIRWAYS,QAN,0.01,Industrials,Australia,AUD
+LUNDIN GOLD,LUG,0.01,Materials,Canada,CAD
+JERONIMO MARTINS SA,JMT,0.01,Consumer Staples,Portugal,EUR
+SITC INTERNATIONAL HOLDINGS LTD,1308,0.01,Industrials,Hong Kong,HKD
+LAND SECURITIES GROUP REIT PLC,LAND,0.01,Real Estate,United Kingdom,GBP
+INDUSTRIVARDEN A,INDU A,0.01,Financials,Sweden,SEK
+STORA ENSO CLASS R,STERV,0.01,Materials,Finland,EUR
+GJENSIDIGE FORSIKRING,GJF,0.01,Financials,Norway,NOK
+FINANCIERE DE TUBIZE SA,TUB,0.01,Health Care,Belgium,EUR
+ZENSHO HOLDINGS,7550,0.01,Consumer Discretionary,Japan,JPY
+SODEXO SA,SW,0.01,Consumer Discretionary,France,EUR
+JAPAN POST INSURANCE LTD,7181,0.01,Financials,Japan,JPY
+CHEUNG KONG INFRASTRUCTURE HOLDING,1038,0.01,Utilities,Hong Kong,HKD
+AISIN,7259,0.01,Consumer Discretionary,Japan,JPY
+DR ING HC F PORSCHE PRF AG,P911,0.01,Consumer Discretionary,Germany,EUR
+TELUS,T,0.01,Communication,Canada,CAD
+SGH,SGH,0.01,Industrials,Australia,AUD
+DEMANT,DEMANT,0.01,Health Care,Denmark,DKK
+SANRIO,8136,0.01,Consumer Discretionary,Japan,JPY
+LOTUS BAKERIES NV,LOTB,0.01,Consumer Staples,Belgium,EUR
+BANCA MEDIOLANUM,BMED,0.01,Financials,Italy,EUR
+KYOWA KIRIN LTD,4151,0.01,Health Care,Japan,JPY
+EVONIK INDUSTRIES AG,EVK,0.01,Materials,Germany,EUR
+REA GROUP LTD,REA,0.01,Communication,Australia,AUD
+ABIVAX SA,ABVX,0.01,Health Care,France,EUR
+TOPPAN HOLDINGS,7911,0.01,Industrials,Japan,JPY
+DAVIDE CAMPARI MILANO NV,CPR,0.01,Consumer Staples,Italy,EUR
+AVOLTA AG,AVOL,0.01,Consumer Discretionary,Switzerland,CHF
+HENDERSON LAND DEVELOPMENT LTD,12,0.01,Real Estate,Hong Kong,HKD
+ACCIONA,ANA,0.01,Utilities,Spain,EUR
+IGM FINANCIAL INC,IGM,0.01,Financials,Canada,CAD
+BC VAUD N,BCVN,0.01,Financials,Switzerland,CHF
+HULIC,3003,0.01,Real Estate,Japan,JPY
+VERBUND AG,VER,0.01,Utilities,Austria,EUR
+CANADIAN UTILITIES LTD CLASS A,CU,0.01,Utilities,Canada,CAD
+AZRIELI GROUP LTD,AZRG,0.01,Real Estate,Israel,ILS
+BROOKFIELD RENEWABLE SUBORDINATE V,BEPC,0.01,Utilities,Canada,CAD
+RAKUTEN GROUP,4755,0.01,Consumer Discretionary,Japan,JPY
+CONTACT ENERGY LTD,CEN,0.01,Utilities,New Zealand,NZD
+NIPPON SANSO HOLDINGS,4091,0.01,Materials,Japan,JPY
+CAPITALAND INVESTMENT LTD,9CI,0.01,Real Estate,Singapore,SGD
+DIETEREN (D) SA,DIE,0.01,Consumer Discretionary,Belgium,EUR
+EMPIRE CLASS A,EMP.A,0.01,Consumer Staples,Canada,CAD
+FUTU HOLDINGS ADR,FUTU,0.01,Financials,Hong Kong,USD
+VAR ENERGI,VAR,0.0,Energy,Norway,NOK
+MITSUI KINZOKU LIMITED LTD,5706,0.0,Materials,Japan,JPY
+MAPFRE SA,MAP,0.0,Financials,Spain,EUR
+EDP RENEWABLES SA,EDPR,0.0,Utilities,Portugal,EUR
+SOFINA SA,SOF,0.0,Financials,Belgium,EUR
+LUNDBERGFORETAGEN CLASS B,LUND B,0.0,Financials,Sweden,SEK
+ICL GROUP,ICL,0.0,Materials,Israel,ILS
+OPC ENERGY LTD,OPCE,0.0,Utilities,Israel,ILS
+WILMAR INTERNATIONAL,F34,0.0,Consumer Staples,Singapore,SGD
+SALMAR,SALM,0.0,Consumer Staples,Norway,NOK
+SINO LAND LTD,83,0.0,Real Estate,Hong Kong,HKD
+PORSCHE AUTOMOBIL HOLDING PREF,PAH3,0.0,Consumer Discretionary,Germany,EUR
+BUZZI,BZU,0.0,Materials,Italy,EUR
+HIKARI TSUSHIN INC,9435,0.0,Industrials,Japan,JPY
+BIOMERIEUX SA,BIM,0.0,Health Care,France,EUR
+AGC,5201,0.0,Industrials,Japan,JPY
+MERIDIAN ENERGY LTD,MEL,0.0,Utilities,New Zealand,NZD
+RATIONAL AG,RAA,0.0,Industrials,Germany,EUR
+SWIRE PACIFIC LTD A,19,0.0,Industrials,Hong Kong,HKD
+IVANHOE MINES CLASS A,IVN,0.0,Materials,Canada,CAD
+ALSTOM SA,ALO,0.0,Industrials,France,EUR
+CVC CAPITAL PARTNERS PLC,CVC,0.0,Financials,Netherlands,EUR
+AEROPORTS DE PARIS SA,ADP,0.0,Industrials,France,EUR
+NEMETSCHEK,NEM,0.0,Information Technology,Germany,EUR
+SUNTORY BEVERAGE & FOOD LTD,2587,0.0,Consumer Staples,Japan,JPY
+GENESIS MINERALS,GMD,0.0,Materials,Australia,AUD
+AYVENS SA,AYV,0.0,Industrials,France,EUR
+REDEIA CORPORACION SA,RED,0.0,Utilities,Spain,EUR
+KESKO CORP,KESKOBN0126,0.0,Consumer Staples,Finland,EUR
+SKF VERTEVO CLASS B,SKFVER B,0.0,Other,Sweden,SEK
+COVIVIO SA,COV,0.0,Real Estate,France,EUR
+HOLOGIC INC,HOLX,0.0,Health Care,United States,USD
+CONSTELLATION SOFTWARE INC,2299955D,0.0,Information Technology,Canada,CAD
+PERNOD RICARD COUPON,-,0.0,Consumer Staples,France,EUR

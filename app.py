@@ -27,6 +27,7 @@ from etf_comparator.backtest import (
     rolling_cagr,
 )
 from etf_comparator.facts import FACT_SECTIONS, display_name, fact_value
+from etf_comparator.overlap import is_full, overlap_matrix
 from etf_comparator.metadata import latest_holdings, validate_all
 
 etfs, report = validate_all()
@@ -40,19 +41,22 @@ GRID = "#e6e6e6"
 
 
 @lru_cache(maxsize=None)
-def series(t: str):
+def series(t: str, basis: str = "total"):
     """Each fund's series is read from disk once per app process, then reused by every session and click."""
-    return load_series(t, distributing=etfs[t].distribution_policy.value == "distributing")
+    return load_series(t, distributing=etfs[t].distribution_policy.value == "distributing", basis=basis)
 
 
 @lru_cache(maxsize=256)
-def cached_panel(tickers: tuple[str, ...], ccy: str, start: date, end: date) -> pd.DataFrame:
-    return build_panel([series(t) for t in tickers], currency=ccy, usdzar=USDZAR, start=start, end=end)
+def cached_panel(tickers: tuple[str, ...], ccy: str, start: date, end: date, basis: str) -> pd.DataFrame:
+    return build_panel([series(t, basis) for t in tickers], currency=ccy, usdzar=USDZAR, start=start, end=end)
 
 
 @lru_cache(maxsize=256)
-def cached_metrics(tickers: tuple[str, ...], ccy: str, start: date, end: date, rf: float) -> pd.DataFrame:
-    return metrics(cached_panel(tickers, ccy, start, end), rf_annual=rf / 100)
+def cached_metrics(tickers: tuple[str, ...], ccy: str, start: date, end: date, basis: str, rf: float) -> pd.DataFrame:
+    return metrics(cached_panel(tickers, ccy, start, end, basis), rf_annual=rf / 100)
+
+
+BASIS_LABEL = {"total": "total return, dividends reinvested", "price": "price only, dividends excluded"}
 
 
 def has_series(t: str) -> bool:
@@ -63,6 +67,7 @@ ALL_TICKERS = list(etfs)
 HAVE_FX = (FX_DIR / "USDZAR.csv").exists()
 USDZAR = load_fx() if HAVE_FX else None
 SNAPS = {t: latest_holdings(t) for t in ALL_TICKERS}
+OVERLAP = overlap_matrix(SNAPS)  # all pairs, computed once per app process
 
 
 def _layout(fig: go.Figure, title: str, yfmt: str = ",.0f", ytitle: str = "") -> go.Figure:
@@ -128,6 +133,54 @@ def top10_card(t: str) -> ui.Tag:
     )
 
 
+def _overlap_cell(a: str, b: str) -> ui.Tag:
+    if a == b:
+        return ui.tags.td("—", style=f"color:{TEXT_2};text-align:center")
+    o = OVERLAP.get((a, b))
+    if o is None:
+        return ui.tags.td("n/a", style=f"color:{TEXT_2};text-align:center", title="No holdings snapshot")
+    if o.lower_bound:
+        return ui.tags.td(f"≥{o.pct:.0f}%", style=f"color:{TEXT_2};font-style:italic;text-align:center",
+                          title="At least this much: one fund has only its top 10 on file")
+    alpha = min(o.pct / 100, 1) * 0.85 + 0.05
+    ink = "#ffffff" if o.pct >= 55 else "#191919"
+    return ui.tags.td(f"{o.pct:.0f}%", style=f"background:rgba(37,125,224,{alpha:.2f});color:{ink};text-align:center",
+                      title=f"{a} and {b} share {o.pct:.1f}% of their portfolios")
+
+
+def overlap_grid(tickers: list[str]) -> ui.Tag:
+    head = ui.tags.tr(ui.tags.th(""), *[ui.tags.th(t, style="text-align:center") for t in tickers])
+    rows = [ui.tags.tr(ui.tags.th(a), *[_overlap_cell(a, b) for b in tickers]) for a in tickers]
+    return ui.tags.table(ui.tags.thead(head), ui.tags.tbody(*rows), class_="table table-sm",
+                         style="font-size:0.9em;width:auto;min-width:50%")
+
+
+def overlap_detail(a: str, b: str, n: int = 15) -> ui.Tag:
+    o = OVERLAP.get((a, b))
+    if a == b:
+        return ui.p("Pick two different funds.", style=f"color:{TEXT_2}")
+    if o is None:
+        return ui.p("One of these funds has no holdings snapshot yet.", style=f"color:{TEXT_2}")
+    if not o.shared:
+        return ui.p(f"No companies in common{' among the holdings on file' if o.lower_bound else ''}.",
+                    style=f"color:{TEXT_2}")
+    rows = [ui.tags.tr(ui.tags.td(display_name(name)), ui.tags.td(f"{wa:.2f}%", style="text-align:right"),
+                       ui.tags.td(f"{wb:.2f}%", style="text-align:right"),
+                       ui.tags.td(f"{min(wa, wb):.2f}%", style="text-align:right"))
+            for name, wa, wb in o.shared[:n]]
+    more = len(o.shared) - n
+    caption = (f"{len(o.shared)} companies in common; overlap {'at least ' if o.lower_bound else ''}{o.pct:.1f}%."
+               + (f" Showing the largest {n}." if more > 0 else ""))
+    return ui.div(
+        ui.p(caption, style=f"color:{TEXT_2};margin-bottom:0.3em"),
+        ui.tags.table(
+            ui.tags.thead(ui.tags.tr(ui.tags.th("Company"), ui.tags.th(a, style="text-align:right"),
+                                     ui.tags.th(b, style="text-align:right"),
+                                     ui.tags.th("Overlap", style="text-align:right"))),
+            ui.tags.tbody(*rows), class_="table table-sm", style="font-size:0.9em;width:auto;min-width:50%"),
+    )
+
+
 # ------------------------------------------------------------------ UI
 
 sidebar = ui.sidebar(
@@ -139,6 +192,9 @@ sidebar = ui.sidebar(
     ),
     ui.hr(),
     ui.p(ui.strong("Backtest settings"), style="margin-bottom:0.3em"),
+    ui.input_radio_buttons("basis", "Returns",
+                           choices={"total": "Total return (dividends reinvested)", "price": "Price only (excl. dividends)"},
+                           selected="total"),
     ui.input_radio_buttons("ccy", "Currency", choices=["ZAR", "USD"], selected="ZAR" if HAVE_FX else "USD", inline=True),
     ui.input_date_range("dates", "Period", start=date(2000, 1, 1), end=date.today(), format="yyyy-mm-dd"),
     ui.input_numeric("rf", "Risk-free rate for Sharpe (% p.a.)", value=0.0, step=0.5),
@@ -169,6 +225,13 @@ app_ui = ui.page_navbar(
         _toolbar("facts_pdf", "Download PDF"),
         ui.h5("Top 10 holdings"),
         ui.output_ui("top10"),
+        ui.h5("Holdings overlap", style="margin-top:1.5em"),
+        ui.p("Share of each pair's portfolios held in common (sum of the smaller weight of each shared company). "
+             "Figures in grey italics are minimums: one of the pair has only its top 10 on file.",
+             style=f"color:{TEXT_2};font-size:0.9em"),
+        ui.output_ui("overlap_table"),
+        ui.layout_columns(ui.output_ui("pair_a_ui"), ui.output_ui("pair_b_ui"), col_widths=[3, 3]),
+        ui.output_ui("overlap_pair"),
         ui.h5("Fund facts", style="margin-top:1.5em"),
         ui.p("From issuer factsheets. Blank cells have not been verified yet.", style=f"color:{TEXT_2}"),
         ui.output_ui("facts"),
@@ -208,7 +271,7 @@ def server(input, output, session):
         if input.ccy() == "ZAR" and USDZAR is None:
             raise ValueError("No USD/ZAR data yet. Run scripts/fetch_prices.py and push, or switch to USD.")
         start, end = input.dates()
-        return cached_panel(tuple(tickers), input.ccy(), start, end)
+        return cached_panel(tuple(tickers), input.ccy(), start, end, input.basis())
 
     @reactive.calc
     def metrics_df() -> pd.DataFrame:
@@ -216,7 +279,7 @@ def server(input, output, session):
         req(tickers)
         start, end = input.dates()
         panel()  # surfaces the same errors as the charts
-        return cached_metrics(tuple(tickers), input.ccy(), start, end, float(input.rf() or 0))
+        return cached_metrics(tuple(tickers), input.ccy(), start, end, input.basis(), float(input.rf() or 0))
 
     # ---- Backtest tab
 
@@ -245,7 +308,7 @@ def server(input, output, session):
             p = panel()
         except ValueError as exc:
             return ui.div(*[ui.p(m) for m in msgs + [str(exc)]], class_="alert alert-warning")
-        srcs = {t: series(t).source for t in p.columns}
+        srcs = {t: series(t, input.basis()).source for t in p.columns}
         sources = ", ".join(f"{t}: {v}" for t, v in srcs.items())
         missing = [t for t, v in srcs.items() if v == MISSING_DIVIDENDS]
         warn = None
@@ -256,8 +319,14 @@ def server(input, output, session):
                 "dividend yield each year. Add data/distributions/<TICKER>.csv to fix.",
                 class_="alert alert-warning", style="padding:0.5em 0.8em;margin-bottom:0.5em",
             )
+        if input.basis() == "price":
+            acc = [t for t in p.columns if etfs[t].distribution_policy.value == "accumulating"]
+            msgs.append("Price only: distributing funds show capital growth alone."
+                        + (f" {', '.join(acc)} {'reinvests' if len(acc) == 1 else 'reinvest'} dividends inside the fund, "
+                           f"so {'it is' if len(acc) == 1 else 'they are'} unchanged." if acc else ""))
         msgs.append(
-            f"Period {p.index[0].date()} to {p.index[-1].date()} in {input.ccy()}. Sources: {sources}. "
+            f"Period {p.index[0].date()} to {p.index[-1].date()} in {input.ccy()}, "
+            f"{BASIS_LABEL[input.basis()]}. Sources: {sources}. "
             "NAV = issuer net asset value; Price = exchange price, so it includes any premium or discount to NAV."
         )
         info = ui.div(*[ui.p(m, style="margin:0.2em 0") for m in msgs], style=f"color:{TEXT_2};font-size:0.9em")
@@ -272,7 +341,7 @@ def server(input, output, session):
             fig.add_scatter(x=g.index, y=g[t], name=t, mode="lines", line=dict(color=COLOURS[t], width=2),
                             hovertemplate=f"{t}: {sym}%{{y:,.0f}}<extra></extra>")
         _add_events(fig, list(g.columns), g.index[0], g.index[-1])
-        return _layout(fig, f"Growth of {sym}10,000 ({input.ccy()}, total return)")
+        return _layout(fig, f"Growth of {sym}10,000 ({input.ccy()}, {BASIS_LABEL[input.basis()]})")
 
     @render.data_frame
     def metrics_table():
@@ -324,7 +393,8 @@ def server(input, output, session):
             m=metrics_df(),
             currency=input.ccy(),
             rf_pct=input.rf() or 0.0,
-            sources={t: series(t).source for t in p.columns},
+            sources={t: series(t, input.basis()).source for t in p.columns},
+            basis_label=BASIS_LABEL[input.basis()],
             colours=COLOURS,
             events=events,
         )
@@ -340,6 +410,39 @@ def server(input, output, session):
         return ui.layout_columns(*[top10_card(t) for t in tickers], col_widths=[3] * len(tickers))
 
     @render.ui
+    def overlap_table():
+        tickers = selected()
+        if len(tickers) < 2:
+            return ui.p("Select at least two ETFs to compare their holdings.", style=f"color:{TEXT_2}")
+        partial = [t for t in tickers if SNAPS[t] is not None and not is_full(SNAPS[t])]
+        note = (ui.p(f"Top 10 only on file: {', '.join(partial)}. Their overlaps are understated.",
+                     style=f"color:{TEXT_2};font-size:0.85em") if partial else None)
+        return ui.TagList(overlap_grid(tickers), note)
+
+    @render.ui
+    def pair_a_ui():
+        tickers = selected()
+        if len(tickers) < 2:
+            return None
+        return ui.input_select("pair_a", "Compare", choices=tickers, selected=tickers[0])
+
+    @render.ui
+    def pair_b_ui():
+        tickers = selected()
+        if len(tickers) < 2:
+            return None
+        return ui.input_select("pair_b", "with", choices=tickers, selected=tickers[1])
+
+    @render.ui
+    def overlap_pair():
+        tickers = selected()
+        if len(tickers) < 2:
+            return None
+        a, b = input.pair_a(), input.pair_b()
+        req(a in tickers and b in tickers)
+        return overlap_detail(a, b)
+
+    @render.ui
     def facts():
         tickers = selected()
         return fund_facts_table(tickers) if tickers else ui.p("")
@@ -350,7 +453,7 @@ def server(input, output, session):
 
         tickers = selected()
         req(tickers)
-        yield make_facts_pdf(tickers, etfs, SNAPS)
+        yield make_facts_pdf(tickers, etfs, SNAPS, OVERLAP)
 
     @render.ui
     def issues():

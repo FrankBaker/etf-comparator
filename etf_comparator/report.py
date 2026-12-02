@@ -130,6 +130,7 @@ def backtest_pdf(
     sources: dict[str, str],
     colours: dict[str, str],
     events: list[Event],
+    basis_label: str = "total return",
 ) -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm,
@@ -138,7 +139,7 @@ def backtest_pdf(
     sym = "R" if currency == "ZAR" else "$"
     story = _header(
         f"ETF backtest: {', '.join(panel.columns)}",
-        f"{panel.index[0].date()} to {panel.index[-1].date()}  ·  {currency}, total return  ·  "
+        f"{panel.index[0].date()} to {panel.index[-1].date()}  ·  {currency}, {basis_label}  ·  "
         f"Sharpe uses a risk-free rate of {rf_pct:.2f}% p.a.",
     )
 
@@ -201,7 +202,8 @@ def _top10_block(t: str, snap: Optional[HoldingsSnapshot], width_mm: float) -> T
     return tbl
 
 
-def facts_pdf(tickers: list[str], etfs: dict[str, ETF], snaps: dict[str, Optional[HoldingsSnapshot]]) -> bytes:
+def facts_pdf(tickers: list[str], etfs: dict[str, ETF], snaps: dict[str, Optional[HoldingsSnapshot]],
+              overlaps: Optional[dict] = None) -> bytes:
     buf = io.BytesIO()
     page = landscape(A4)
     doc = SimpleDocTemplate(buf, pagesize=page, leftMargin=12 * mm, rightMargin=12 * mm,
@@ -222,6 +224,25 @@ def facts_pdf(tickers: list[str], etfs: dict[str, ETF], snaps: dict[str, Optiona
         row = Table([blocks], colWidths=[col_w * mm] * per_row)
         row.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
         story += [row, Spacer(1, 3 * mm)]
+
+    # Overlap grid
+    if overlaps is not None and len(tickers) >= 2:
+        story.append(Paragraph("Holdings overlap", H2))
+        rows = [[""] + [_p(t, CELL_B) for t in tickers]]
+        for a in tickers:
+            cells = [_p(a, CELL_B)]
+            for b in tickers:
+                o = overlaps.get((a, b))
+                cells.append("-" if a == b else "n/a" if o is None
+                             else (f">={o.pct:.0f}%" if o.lower_bound else f"{o.pct:.0f}%"))
+            rows.append(cells)
+        cw = min(22, (w - 20) / len(tickers))
+        tbl = Table(rows, colWidths=[20 * mm] + [cw * mm] * len(tickers), hAlign="LEFT")
+        style = _table_style()
+        style.add("ALIGN", (1, 0), (-1, -1), "CENTER")
+        tbl.setStyle(style)
+        story += [tbl, Paragraph(escape("Share of each pair's portfolios held in common. '>=' marks a minimum: one "
+                                        "fund has only its top 10 holdings on file."), SMALL)]
 
     # Facts: fields as rows, ETFs as columns. Up to 5 ETFs per table.
     story.append(PageBreak())

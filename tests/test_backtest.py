@@ -127,3 +127,21 @@ def test_series_truncated_to_distribution_coverage(tmp_path):
     assert f.values.index[0] >= pd.Timestamp("2021-10-01")
     assert f.source.startswith("Price + distributions (from 2021-10")
     assert f.values.iloc[-1] == pytest.approx(10 * 1.005 ** 3)
+
+
+def test_price_basis_excludes_distributions(tmp_path):
+    from etf_comparator.backtest import load_series
+    idx = pd.bdate_range("2020-01-01", periods=600)
+    (tmp_path / "prices").mkdir(); (tmp_path / "nav").mkdir(); (tmp_path / "dist").mkdir()
+    close = np.full(len(idx), 10.0)
+    adj = np.linspace(7.0, 10.0, len(idx))  # dividends worth ~40% over the period
+    pd.DataFrame({"date": idx.date, "close": close, "adj_close": adj, "currency": "USD"}).to_csv(
+        tmp_path / "prices" / "D.csv", index=False)
+    tr = load_series("D", tmp_path / "nav", tmp_path / "prices", tmp_path / "dist", distributing=True)
+    px = load_series("D", tmp_path / "nav", tmp_path / "prices", tmp_path / "dist", distributing=True, basis="price")
+    assert tr.values.iloc[-1] / tr.values.iloc[0] == pytest.approx(10 / 7)
+    assert px.values.iloc[-1] / px.values.iloc[0] == pytest.approx(1.0)
+    assert px.source.startswith("Price only")
+    # accumulating fund: identical on both bases
+    acc = load_series("D", tmp_path / "nav", tmp_path / "prices", tmp_path / "dist", distributing=False, basis="price")
+    assert acc.values.iloc[-1] == pytest.approx(10.0) and acc.source == "Price"

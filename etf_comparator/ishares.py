@@ -205,3 +205,57 @@ def load_ishares_fund(path: Path) -> ISharesFund:
         characteristics=_parse_key_facts(sheets.get("Portfolio Characteristics", [])),
         source=path,
     )
+
+
+# ---------------------------------------------------------------- US site holdings CSV
+
+def load_ishares_us_holdings_csv(path: Path) -> ISharesFund:
+    """iShares US 'Download latest fund holdings CSV data' file (e.g. URTH).
+
+    Layout: a few preamble lines (fund name, 'Fund Holdings as of,"Nov 30, 2026"', ...), a blank line,
+    a header row starting with Ticker,Name,..., the holdings, then disclaimer text. It carries no ISIN,
+    key facts or NAV history; only holdings.
+    """
+    import csv as _csv
+    import io
+
+    text = path.read_text(encoding="utf-8-sig")
+    lines = text.splitlines()
+    name = lines[0].strip().strip('"') if lines else path.stem
+    as_of = None
+    header_idx = None
+    for i, line in enumerate(lines[:40]):
+        if line.startswith("Fund Holdings as of"):
+            raw = line.split(",", 1)[1].strip().strip('"')
+            as_of = datetime.strptime(raw, "%b %d, %Y").date()
+        if line.startswith("Ticker,Name,"):
+            header_idx = i
+            break
+    if as_of is None or header_idx is None:
+        raise ValueError(f"{path.name}: not an iShares US holdings CSV (no 'Fund Holdings as of' / header row)")
+
+    reader = _csv.DictReader(io.StringIO("\n".join(lines[header_idx:])))
+    equity, other = [], 0.0
+    for r in reader:
+        if not r.get("Name") or r.get("Weight (%)") in (None, ""):
+            continue  # disclaimer lines at the end
+        try:
+            w = float(r["Weight (%)"].replace(",", ""))
+        except ValueError:
+            continue
+        if r.get("Asset Class") != "Equity":
+            other += w
+            continue
+        equity.append({
+            "holding_name": r["Name"],
+            "holding_ticker": r.get("Ticker") or None,
+            "weight_pct": w,
+            "sector": r.get("Sector") or None,
+            "country": r.get("Location") or None,
+            "market_currency": r.get("Market Currency") or None,
+        })
+    if not equity:
+        raise ValueError(f"{path.name}: no equity holdings found")
+    equity.sort(key=lambda h: h["weight_pct"], reverse=True)
+    return ISharesFund(name=name, key_facts={}, holdings_as_of=as_of, holdings=equity,
+                       non_equity_weight_pct=round(other, 2), nav=[], source=path)
